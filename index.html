@@ -1,26 +1,179 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BEATS</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui}header{padding:14px 16px;display:flex;justify-content:space-between;background:#111;position:sticky;top:0}.logo{font-size:22px;font-weight:900}.logo span{color:#1ed760}.btn{background:#1ed760;color:#000;border:0;padding:10px 14px;border-radius:99px;font-weight:800}.wrap{max-width:700px;margin:auto;padding:16px}.card{background:#181818;border-radius:14px;padding:14px;margin-bottom:10px}.card h3{margin:0}.card p{color:#aaa;font-size:13px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;margin-bottom:8px}.vip{background:gold;color:#000;padding:16px;border-radius:14px;margin:14px 0}.hidden{display:none}audio{width:100%;margin-top:8px}</style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEATS - موسيقى بدون حقوق</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#fff;color:#111}
+a{text-decoration:none;color:inherit}
+/* NAVBAR - بحال Epidemic */
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;gap:16px;padding:12px 20px;z-index:100}
+.logo{font-size:26px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#6C5CE7}
+.search{flex:1;background:#f3f3f3;border-radius:100px;padding:11px 18px;display:flex;gap:8px;align-items:center}
+.search input{border:0;background:transparent;outline:0;width:100%;font-size:15px}
+.points{background:#111;color:#fff;padding:8px 14px;border-radius:100px;font-weight:700;font-size:14px}
+.btn-dark{background:#111;color:#fff;padding:10px 18px;border-radius:100px;font-weight:700;border:0;cursor:pointer}
+.btn-purple{background:#6C5CE7;color:#fff;padding:10px 18px;border-radius:100px;font-weight:700;border:0;cursor:pointer}
+.btn-outline{border:1px solid #ddd;background:#fff;padding:10px 16px;border-radius:100px;font-weight:700;cursor:pointer}
+
+/* HERO */
+.hero{max-width:1200px;margin:0 auto;padding:48px 20px 20px;display:flex;gap:30px;align-items:center}
+.hero-text{flex:1}
+.hero-text h1{font-size:52px;line-height:1.05;letter-spacing:-2px}
+.hero-text h1 em{font-style:normal;color:#6C5CE7}
+.hero-text p{color:#666;margin:18px 0 22px;font-size:18px;line-height:1.6}
+.hero-img{flex:1;background:linear-gradient(135deg,#6C5CE7,#00D2FF);border-radius:24px;height:320px;display:flex;align-items:flex-end;padding:20px;color:#fff;position:relative;overflow:hidden}
+.hero-img h3{font-size:28px;z-index:2}
+.hero-img::after{content:"♪";position:absolute;left:20px;top:10px;font-size:180px;opacity:.25}
+
+/* CATEGORIES */
+.section{max-width:1200px;margin:0 auto;padding:20px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sec-head h2{font-size:26px}
+.cats{display:flex;gap:10px;overflow:auto;padding-bottom:8px}
+.cat{white-space:nowrap;padding:10px 18px;border-radius:100px;border:1px solid #eee;background:#fff;cursor:pointer;font-weight:600}
+.cat.active{background:#111;color:#fff;border-color:#111}
+.cat:hover{border-color:#111}
+
+/* TRACKS GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{border:1px solid #eee;border-radius:20px;overflow:hidden;background:#fff;transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.card-cover{height:160px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative}
+.card-body{padding:14px}
+.card-body h3{font-size:17px}
+.card-body p{color:#888;font-size:13px;margin:4px 0 10px}
+.card-foot{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800}
+.play{width:40px;height:40px;border-radius:50%;background:#111;color:#fff;border:0;font-size:16px;cursor:pointer}
+
+/* PRICING */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price-card{border:1px solid #eee;border-radius:20px;padding:24px;text-align:center}
+.price-card.vip{border:2px solid #6C5CE7;background:#F8F7FF}
+.price-card h3{font-size:18px}
+.price-card .big{font-size:36px;font-weight:900;margin:12px 0}
+.price-card p{color:#666;font-size:14px;margin-bottom:16px}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:400px;border-radius:24px;padding:28px;position:relative}
+.modal-box h2{font-size:24px;margin-bottom:6px}
+.modal-box p{color:#666;font-size:14px;margin-bottom:18px}
+.modal-box input{width:100%;padding:13px 14px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;font-size:15px;outline:0}
+.close{position:absolute;top:14px;left:14px;border:0;background:#f3f3f3;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.upload-box{border:2px dashed #ddd;border-radius:16px;padding:20px;text-align:center;margin-bottom:12px;color:#777}
+
+@media(max-width:800px){
+.hero{flex-direction:column}
+.hero-text h1{font-size:38px}
+.hero-img{width:100%;height:220px}
+.pricing{grid-template-columns:1fr}
+nav{flex-wrap:wrap}
+.search{order:3;width:100%;flex:none}
+}
+</style>
 </head>
 <body>
-<header><div class="logo">BEATS<span>.</span></div><div><span id="ui">ضيف</span> <button class="btn" onclick="login()">دخول</button></div></header>
-<div class="wrap">
-<div style="background:#1a2a1a;border:1px solid #1ed760;padding:12px;border-radius:12px;display:flex;justify-content:space-between">نقاطك: <b id="pts">0</b> <button class="btn" style="background:gold" onclick="document.getElementById('vip').classList.toggle('hidden')">VIP - 10 DH ⭐</button></div>
-<div id="vip" class="vip hidden"><h2 style="margin:0">⭐ VIP - 10 دراهم</h2><p>تنزيل بلا حدود + اسم ذهبي + أول أسبوع فابور</p><button class="btn" style="background:#000;color:gold" onclick="buyVip()">اشترك دابا</button></div>
-<h2>🎵 رفع أغنية</h2><input id="t" placeholder="اسم الأغنية"><input id="a" placeholder="اسم الفنان"><input id="f" type="file" accept="audio/*"><button class="btn" onclick="up()" style="width:100%">رفع + ربح 1 نقطة</button>
-<h2>🔍 الأغاني</h2><input id="s" placeholder="قلب..." oninput="show()"><div id="list"></div>
+
+<nav>
+  <div class="logo">BEATS<span>.</span></div>
+  <div class="search">🔍 <input id="searchInput" placeholder="قلب على Beat, فنان, ستايل..." oninput="filterTracks()"></div>
+  <div class="points" id="pointsBadge">⭐ 120 نقطة</div>
+  <button class="btn-outline" onclick="openModal('loginModal')">دخول</button>
+  <button class="btn-dark" onclick="openModal('signupModal')">ابدأ مجانا</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>موسيقى<br><em>بلا صداع</em><br>بلا حقوق.</h1>
+    <p>قلب، سمع، وحمل أحسن الـ Beats المغربية والعالمية. بلا حقوق، بلا مشاكل، غير خدم وبدع.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn-purple" onclick="document.getElementById('tracks').scrollIntoView({behavior:'smooth'})">▶ اكتشف الموسيقى</button>
+      <button class="btn-outline" onclick="openModal('uploadModal')">⬆ رفع أغنية</button>
+    </div>
+    <p style="font-size:13px;color:#999;margin-top:12px">+ 2,400 فنان • + 18,000 Beat • بدون حقوق ملكية</p>
+  </div>
+  <div class="hero-img"><h3>🔥 ترند هاد السيمانة<br><span style="font-size:16px;font-weight:400;opacity:.9">أفرو تراب - 45 نقطة</span></h3></div>
 </div>
+
+<div class="section" id="tracks">
+  <div class="sec-head"><h2>اكتشف</h2><span style="color:#6C5CE7;font-weight:700;cursor:pointer">شوف الكل ←</span></div>
+  <div class="cats" id="cats">
+    <button class="cat active" onclick="setCat(this,'الكل')">الكل</button>
+    <button class="cat" onclick="setCat(this,'ترند')">🔥 ترند</button>
+    <button class="cat" onclick="setCat(this,'هيب هوب')">هيب هوب</button>
+    <button class="cat" onclick="setCat(this,'تراب')">تراب</button>
+    <button class="cat" onclick="setCat(this,'أفرو')">أفرو</button>
+    <button class="cat" onclick="setCat(this,'رومانسي')">رومانسي</button>
+    <button class="cat" onclick="setCat(this,'دراما')">دراما</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="section">
+  <div class="sec-head"><h2>النقط والأسعار</h2></div>
+  <div class="pricing">
+    <div class="price-card"><h3>مجاني</h3><div class="big">0 DH</div><p>100 نقطة مجانية<br>تحميل بجودة عادية<br>للتجربة</p><button class="btn-outline" style="width:100%" onclick="openModal('signupModal')">ابدأ مجانا</button></div>
+    <div class="price-card vip"><h3>⭐ VIP - الأكثر طلبا</h3><div class="big">10 DH</div><p>500 نقطة<br>تحميل HQ + بدون حقوق<br>أولوية في الترند</p><button class="btn-purple" style="width:100%" onclick="buyPoints(500)">شري 500 نقطة</button></div>
+    <div class="price-card"><h3>برو</h3><div class="big">50 DH</div><p>3000 نقطة<br>كلشي بلا حدود<br>دعم خاص</p><button class="btn-dark" style="width:100%" onclick="buyPoints(3000)">شري 3000 نقطة</button></div>
+  </div>
+</div>
+
+<div style="max-width:1200px;margin:20px auto 40px;padding:0 20px;background:#111;color:#fff;border-radius:24px;padding:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+  <div><h2 style="font-size:28px">نتا فنان؟</h2><p style="opacity:.7;margin-top:6px">رفع أغانيك وربح نقط وفلوس من كل تحميل.</p></div>
+  <button class="btn-purple" onclick="openModal('uploadModal')">رفع أغنية الآن ⬆</button>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="loginModal"><div class="modal-box"><button class="close" onclick="closeModal('loginModal')">✕</button><h2>مرحبا بعودتك 👋</h2><p>دخل باش تكمل في BEATS</p><input placeholder="الإيميل"><input type="password" placeholder="كلمة السر"><button class="btn-dark" style="width:100%;padding:13px" onclick="login()">دخول</button><p style="text-align:center;margin-top:12px">ما عندكش حساب؟ <b style="color:#6C5CE7;cursor:pointer" onclick="closeModal('loginModal');openModal('signupModal')">سجل مجانا</b></p></div></div>
+
+<div class="modal" id="signupModal"><div class="modal-box"><button class="close" onclick="closeModal('signupModal')">✕</button><h2>ابدأ مجانا ✨</h2><p>سجل وخوذ 100 نقطة مجانية</p><input placeholder="الاسم الكامل"><input placeholder="الإيميل"><input type="password" placeholder="كلمة السر"><button class="btn-purple" style="width:100%;padding:13px" onclick="signup()">سجل وخوذ 100 نقطة</button></div></div>
+
+<div class="modal" id="uploadModal"><div class="modal-box"><button class="close" onclick="closeModal('uploadModal')">✕</button><h2>رفع أغنية 🎵</h2><p>رفع وبيع وربح</p><div class="upload-box">🎧<br>ورك هنا باش تختار ملف MP3 / WAV</div><input placeholder="اسم الأغنية"><input placeholder="الثمن بالنقط - مثال: 45"><button class="btn-dark" style="width:100%;padding:13px" onclick="alert('تم رفع الأغنية! غادي تراجعها ونحطوها ليك')">رفع ونشر</button></div></div>
+
 <script>
-let pts=+(localStorage.getItem('p')||0), vip=localStorage.getItem('vip')==='1', songs=JSON.parse(localStorage.getItem('songs')||'[]');
-if(songs.length==0){songs=[{t:"تجربة 1 - Beat",a:"BEATS",u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",plays:12},{t:"تجربة 2 - Chill",a:"BEATS",u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",plays:8}];}
-function save(){localStorage.setItem('p',pts);localStorage.setItem('songs',JSON.stringify(songs));document.getElementById('pts').innerText=pts;document.getElementById('ui').innerText=vip?'⭐ VIP':'ضيف - '+pts+' نقطة';}
-function show(){let q=document.getElementById('s').value;let l=document.getElementById('list');l.innerHTML='';songs.filter(x=>!q||x.t.includes(q)).forEach((s,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${s.t}</h3><p>${s.a} • ${s.plays} استماع</p><audio controls src="${s.u}" onplay="songs[${i}].plays++;save()"></audio><br><button class="btn" onclick="dl(${i})">⬇️ تنزيل - ${vip?'فابور VIP':'(1 نقطة)'}</button>`;l.appendChild(d);});}
-function login(){let n=prompt("شنو سميتك؟");if(n){alert("مرحبا "+n+" ❤️");}}
-function buyVip(){alert("شكرا ❤️ صيفط لينا في واتساب باش نأكدو الخلاص 10 دراهم");vip=true;localStorage.setItem('vip','1');save();}
-function up(){let t=document.getElementById('t').value,a=document.getElementById('a').value,f=document.getElementById('f').files[0];if(!t||!f)return alert("عمر الاسم وختار الأغنية");let u=URL.createObjectURL(f);songs.unshift({t,a:a||'فنان جديد',u,plays:0});pts++;save();show();alert("تبارك الله! ربحتي +1 نقطة");}
-function dl(i){if(vip){let a=document.createElement('a');a.href=songs[i].u;a.download=songs[i].t+'.mp3';a.click();return;}if(pts<=0)return alert("ماعندكش نقاط 😅 رفع أغنية = +1 ولا VIP بـ 10 دراهم");pts--;save();let a=document.createElement('a');a.href=songs[i].u;a.download=songs[i].t+'.mp3';a.click();}
-save();show();
-</script></body></html>
+let points = 120;
+let currentCat = 'الكل';
+const tracks = [
+  {title:'تجربة 1 - Beat',artist:'BEATS Official',cat:'ترند',price:30,emoji:'🔥',bg:'#FFF0F0'},
+  {title:'ليل كازا',artist:'Yassine',cat:'تراب',price:45,emoji:'🌙',bg:'#F0F0FF'},
+  {title:'أفرو صيف',artist:'Salma',cat:'أفرو',price:35,emoji:'☀️',bg:'#FFF8E0'},
+  {title:'قلبي',artist:'Omar',cat:'رومانسي',price:25,emoji:'❤️',bg:'#FFEAF2'},
+  {title:'هيب هوب قديم',artist:'Mehdi',cat:'هيب هوب',price:40,emoji:'🎤',bg:'#EAF6FF'},
+  {title:'دراما فيلم',artist:'Studio 7',cat:'دراما',price:50,emoji:'🎬',bg:'#F0FFF4'},
+  {title:'تراب الرباط',artist:'Karim',cat:'تراب',price:38,emoji:'⚡',bg:'#FFF0F0'},
+  {title:'مورنينغ',artist:'Lina',cat:'رومانسي',price:20,emoji:'🌅',bg:'#FFF8E0'},
+];
+function render(){
+  const q = (document.getElementById('searchInput').value||'').toLowerCase();
+  const grid = document.getElementById('grid');
+  const filtered = tracks.filter(t => (currentCat==='الكل'||t.cat===currentCat) && (t.title+t.artist).toLowerCase().includes(q));
+  grid.innerHTML = filtered.map((t,i)=>`
+    <div class="card">
+      <div class="card-cover" style="background:${t.bg}">${t.emoji}</div>
+      <div class="card-body"><h3>${t.title}</h3><p>${t.artist} • ${t.cat}</p>
+      <div class="card-foot"><span class="price">⭐ ${t.price} نقطة</span><button class="play" onclick="buyTrack(${i},'${t.title}',${t.price})">▶</button></div></div>
+    </div>`).join('') || '<p style="grid-column:1/-1;text-align:center;color:#888;padding:20px">ما لقيناش نتائج، جرب كلمة أخرى</p>';
+}
+function setCat(btn,cat){document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));btn.classList.add('active');currentCat=cat;render();}
+function filterTracks(){render();}
+function updatePoints(){document.getElementById('pointsBadge').innerText='⭐ '+points+' نقطة';}
+function buyTrack(i,title,price){
+  if(points>=price){points-=price;updatePoints();alert('تم! حملتي '+title+'\nبقاو ليك '+points+' نقطة');}
+  else{alert('ما عندكش نقط كافيين! شري نقط من الأسفل');}
+}
+function buyPoints(n){points+=n;updatePoints();alert('مبروك! زدنا ليك '+n+' نقطة\nدابا عندك '+points+' نقطة');}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function login(){alert('مرحبا بيك! دخلتي');closeModal('loginModal');}
+function signup(){points+=100;updatePoints();alert('مبروك! خديتي 100 نقطة مجانية');closeModal('signupModal');}
+render();
+</script>
+</body>
+</html>
