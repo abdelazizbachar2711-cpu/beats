@@ -19,13 +19,14 @@ button{cursor:pointer;border:0}
 .search-box.search-trap{border-color:#E8B44A}
 .search-box.search-afro{border-color:#4AA8FF}
 .search-box.search-other{border-color:#C85AB8}
-/* FIX 3: Category ثابتة والليست كتطلع من تحتها */
-.cat-single{margin:10px 16px 0;background:#1A1A1A;border:1px solid #333;border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:14px;position:sticky;top:0;z-index:20}
+.cat-single{margin:10px 16px 0;background:#1A1A1A;border:1px solid #333;border-radius:12px 12px 0 0;padding:11px;text-align:center;font-weight:800;font-size:14px;position:sticky;top:0;z-index:20;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .cat-single b{color:#E8B44A}
-.list{padding:8px 16px 6px;display:flex;flex-direction:column;gap:8px;animation:slideUp .25s ease}
-@keyframes slideUp{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
-.song-row{background:#161616;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:2px solid transparent;transition:.15s}
-/* FIX 1: المختارة فقط هي اللي عندها إطار */
+/* العمود دابا كيسكرولي بوحدو من تحت Category */
+.list{margin:0 16px;background:#0A0A0A;border:1px solid #222;border-top:0;border-radius:0 0 12px 12px;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto}
+.list::-webkit-scrollbar{width:4px}
+.list::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
+.song-row{background:#161616;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:2px solid transparent;transition:.15s;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
 .song-row.selected{border-color:#E8B44A;background:#1E1A0F}
 .song-row.playing{border-color:#333}
 .song-row.selected.playing{border-color:#E8B44A}
@@ -34,7 +35,6 @@ button{cursor:pointer;border:0}
 .song-row .arr{color:#E8B44A;font-size:18px}
 .footer{margin:16px;background:#111;border-radius:12px;padding:12px;text-align:center;font-size:13px}
 .footer button{width:100%;margin-top:8px;background:#E8B44A;color:#111;padding:10px;border-radius:10px;font-weight:800;font-size:13px}
-/* FIX 2: أزرار كبار وقراب للوسط */
 .now-playing{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#1A1A1A;border-top:2px solid #E8B44A;padding:10px 12px;z-index:90;align-items:center;gap:6px;justify-content:center}
 .now-playing.show{display:flex}
 .now-playing .np-info{flex:1;min-width:0;text-align:left}
@@ -101,7 +101,15 @@ const beats=[
 {name:'My Heart',cat:'Romantic',emoji:'❤️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',dur:'4:10'},
 {name:'Hip Hop Flow',cat:'Trap',emoji:'🎤',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',dur:'3:30'},
 {name:'Chill Vibes',cat:'Lo-Fi',emoji:'🎧',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',dur:'2:20'},
-{name:'Ocean Waves',cat:'Background',emoji:'🌊',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',dur:'0:60'}
+{name:'Ocean Waves',cat:'Background',emoji:'🌊',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',dur:'0:60'},
+{name:'Desert Wind',cat:'Trap',emoji:'🏜️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',dur:'2:58'},
+{name:'Marrakech Nights',cat:'Afro',emoji:'🌃',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',dur:'3:05'},
+{name:'Love Story',cat:'Romantic',emoji:'💕',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',dur:'3:40'},
+{name:'Midnight Drive',cat:'Lo-Fi',emoji:'🚗',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',dur:'2:35'},
+{name:'Sahara Beat',cat:'Afro',emoji:'🥁',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',dur:'3:15'},
+{name:'Rainy Day',cat:'Lo-Fi',emoji:'🌧️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',dur:'2:50'},
+{name:'Golden Hour',cat:'Trap',emoji:'✨',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',dur:'3:22'},
+{name:'Forest Calm',cat:'Background',emoji:'🌲',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',dur:'1:00'}
 ];
 const dict={
 en:{subtitle:"Royalty-free music & sounds",notMember:"Not member yet? Signup - For more options",signupFree:"Signup Free",max5:"All tracks MAX 5 min",menu:"Menu",close:"Close",play:"▶ Play",pause:"⏸ Pause",stop:"⏹ Stop Music",download:"⬇ Download",adNote:"Play = Ad 15s • Download = Ad 30s",ad:"Advertisement",adWait:"Please wait...",wait:"Wait...",language:"Language",myAccount:"My Account",credits:"Credits",earnings:"Earnings",uploads:"Uploads",downloads:"Downloads",payment:"Payment / Payout",withdraw:"Withdraw My Money",adminTitle:"Admin Dashboard",users:"Users",beats:"Beats",revenue:"Revenue",pending:"Pending",pendingReview:"Pending - Need Review",legality:"Legality",copyrightReports:"Copyright Reports",approve:"Approve",reject:"Reject",signin:"Signin",loginBtn:"Login",signup:"Signup",signupBtn:"Signup Free",vip:"VIP / Credits",uploadCond:"Upload Conditions",termsText:"1. Original Only<br>2. No Copyright<br>3. MAX 5 MIN - Min 15 sec<br>4. You earn 70%",agree:"I agree",agreeUpload:"I Agree & Upload",upload:"Upload Song",max5warn:"MAX 5 MIN - Longer = Rejected",uploadBtn:"Upload Free",enterAdmin:"Enter Admin",signupMenu:"Signup",signinMenu:"Signin",languageMenu:"Language",myAccountMenu:"My Account & Credits",uploadMenu:"Upload Song",vipMenu:"VIP / Credits",adminMenu:"Admin Dashboard",logoutMenu:"Logout",playing:"▶ Playing...",paused:"⏸ Paused"},
@@ -118,10 +126,7 @@ function onSearch(){searchVal=document.getElementById('searchInput').value.toLow
 function clearSearch(){document.getElementById('searchInput').value='';onSearch();}
 function getFiltered(){let f=beats;if(searchVal)f=f.filter(b=>b.name.toLowerCase().includes(searchVal)||b.cat.toLowerCase().includes(searchVal));return f;}
 function render(){const f=getFiltered();let catLabel='All';if(searchVal){const found=f[0];catLabel=found?found.cat:searchVal;}document.getElementById('catName').innerText=catLabel;if(f.length===0){document.getElementById('listBox').innerHTML=`<div style="text-align:center;padding:20px;background:#161616;border-radius:12px">No results<br><button onclick="clearSearch()" style="background:#E8B44A;color:#111;padding:8px 14px;border-radius:8px;margin-top:8px">Show All</button></div>`;return;}document.getElementById('listBox').innerHTML=f.map(m=>`<div class="song-row ${selectedSong&&selectedSong.name===m.name?'selected':''} ${currentPlaying===m.name?'playing':''}" onclick="openSong('${m.name}')"><div><b>${m.emoji} ${m.name} ${currentPlaying===m.name?'🎵':''}</b><span>${m.cat} • ⏱ ${m.dur} ${currentPlaying===m.name?(isPaused?'• Paused':'• Playing'):''}</span></div><span class="arr">›</span></div>`).join('');}
-function openSong(name){
-// FIX 1: كتحيد السليكسيون القديم وكدير الجديد
-selectedSong=beats.find(b=>b.name===name);
-document.getElementById('songEmoji').innerText=selectedSong.emoji;document.getElementById('songName').innerText=selectedSong.name;document.getElementById('songMeta').innerText=selectedSong.cat+' • ⏱ '+selectedSong.dur;updateSongModalButtons();render();openModal('songModal');}
+function openSong(name){selectedSong=beats.find(b=>b.name===name);document.getElementById('songEmoji').innerText=selectedSong.emoji;document.getElementById('songName').innerText=selectedSong.name;document.getElementById('songMeta').innerText=selectedSong.cat+' • ⏱ '+selectedSong.dur;updateSongModalButtons();render();openModal('songModal');}
 function updateSongModalButtons(){if(!selectedSong)return;const isThis=currentPlaying===selectedSong.name;const btn=document.getElementById('songPlayBtn');if(btn)btn.innerText=isThis&&!isPaused?t('pause'):t('play');document.getElementById('songStopBox').style.display=isThis?'block':'none';}
 function updateNowPlayingUI(){const bar=document.getElementById('nowPlaying');if(!currentPlaying){bar.classList.remove('show');return;}bar.classList.add('show');document.getElementById('npName').innerText=currentPlaying;document.getElementById('npStatus').innerText=isPaused?t('paused'):t('playing');document.getElementById('npPauseBtn').innerText=isPaused?'▶ Resume':t('pause');updateSongModalButtons();}
 function showAd(seconds,cb){closeAllModals();openModal('adModal');let left=seconds;document.getElementById('adTimer').innerText=left;document.getElementById('adBar').style.width='0%';document.getElementById('adText').innerText=seconds===15?'Ad for Play - Your song will start after 15s...':'Ad for Download - Your download will start after 30s...';const btn=document.getElementById('adBtn');btn.disabled=true;btn.style.opacity=.4;btn.innerText=t('wait')+' '+left+'s';let iv=setInterval(()=>{left--;document.getElementById('adTimer').innerText=left;document.getElementById('adBar').style.width=((seconds-left)/seconds*100)+'%';btn.innerText=t('wait')+' '+left+'s';if(left<=0){clearInterval(iv);btn.disabled=false;btn.style.opacity=1;btn.innerText=seconds===15?'▶ Play Now':'⬇ Download Now';btn.onclick=()=>{closeModal('adModal');cb();};}},1000);}
