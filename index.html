@@ -1,159 +1,125 @@
 
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEATS - Royalty Free</title>
+<title>BEATS</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#F7F7F7;color:#222;max-width:480px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+body{background:#0A0A0A;color:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:20px}
 button{cursor:pointer;border:0}
-.top{background:#E8934A;padding:8px 10px 6px;text-align:center;position:relative}
-.top h1{font-size:34px;font-weight:900}
-.top .trumpet{position:absolute;right:10px;top:6px;font-size:30px}
-.top-bar{background:#C94A5A;display:flex;align-items:center;gap:8px;padding:6px 8px;justify-content:center}
-.lang-vertical{display:flex;flex-direction:column;gap:3px}
-.lang-vertical button{background:#444;color:#fff;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700}
-.lang-vertical button.active{background:#FFD700;color:#111;outline:2px solid #fff}
-.top-bar .login{background:#4A5AC9;color:#fff;font-weight:800;font-size:18px;padding:8px 12px;border-radius:8px}
-.top-bar .credits-btn{background:#7A7A3A;color:#fff;font-weight:700;font-size:18px;padding:8px 10px;border-radius:8px}
-.top-bar .free{background:#4A5AC9;color:#fff;font-weight:800;font-size:18px;padding:8px 12px;border-radius:8px}
-.info{padding:8px 12px 4px;text-align:center;background:#fff}
-.info h2{font-size:20px;font-weight:900;line-height:1.2}
-.info h2 span{color:#C97A2B;font-size:18px;display:block}
-.info p{font-size:16px;margin-top:3px;color:#555}
-.du{display:flex;gap:10px;padding:8px 10px;background:#fff}
-.du button{flex:1;padding:12px;font-size:19px;font-weight:800;color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px}
-.du .down{background:#C85AB8}.du .up{background:#C85AB8}
-.du .arrow{font-size:24px;font-weight:900;background:#fff;color:#C85AB8;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.search-compact{margin:4px 10px;background:#fff;border:2px solid #4AA8FF;border-radius:18px;display:flex;align-items:center;padding:5px 10px;gap:6px}
-.search-compact span{font-size:16px;color:#2196F3;font-weight:900}
-.search-compact input{border:0;outline:0;flex:1;font-size:13px}
-.search-compact .clear-search{display:none;background:#eee;width:22px;height:22px;border-radius:50%;font-size:12px}
-.search-compact .clear-search.show{display:block}
-.two{display:flex;gap:8px;padding:0 10px}
-.two div{flex:1;background:#222;color:#fff;text-align:center;padding:12px 6px;font-size:17px;border-radius:8px;min-height:56px;display:flex;align-items:center;justify-content:center}
-.two .explore-btn{background:#111;display:flex;justify-content:space-between;padding:12px 8px}
-.two .explore-btn b{font-size:22px;color:#FFD700;padding:0 4px}
-.tabs{display:flex;gap:8px;padding:8px 10px 0}
-.tabs button{flex:1;padding:9px;border-radius:20px;font-weight:800;font-size:14px;background:#eee;color:#555}
-.tabs button.active-beats{background:#E8934A;color:#fff}
-.tabs button.active-bg{background:#4AA8FF;color:#fff}
-.models-strip{margin:8px 0;padding:0 10px}
-.models-header{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px 2px}
-.models-header h3{font-size:14px;color:#777}
-.models-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-behavior:smooth}
-.models-scroll::-webkit-scrollbar{height:4px}
-.models-scroll::-webkit-scrollbar-thumb{background:#ccc;border-radius:4px}
-.model-card{min-width:148px;background:#fff;border-radius:12px;overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.model-card.selected{outline:3px solid #FFD700}
-.model-card.bg-card{border:2px solid #4AA8FF}
-.model-card.bg-card .cover{background:#D6ECFF}
-.model-card .cover{height:68px;background:#E8A85C;display:flex;align-items:center;justify-content:center;font-size:28px}
-.model-card .txt{padding:7px 8px}
-.model-card .txt b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.model-card .txt span{font-size:11px;color:#888}
-.model-card .play{width:100%;background:#222;color:#fff;padding:6px;border-radius:7px;font-size:12px;margin-top:5px}
-.model-card .play.playing{background:#E53935}
-.bottom-black{background:#222;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;margin:0 10px;border-radius:10px}
-.bottom-black p{flex:1;font-size:15px;line-height:1.4;font-weight:600;text-align:center}
-.bottom-black .big-up{background:#6A9BC9;width:60px;height:50px;border-radius:10px;font-size:28px;color:#fff}
-.price-btn{margin:8px 10px;background:#8FC96A;padding:11px;text-align:center;font-size:20px;font-weight:600;border-radius:8px;width:calc(100% - 20px)}
-.admin-btn{margin:0 10px 10px;background:#111;color:#fff;padding:9px;text-align:center;font-size:13px;border-radius:8px;width:calc(100% - 20px)}
-.now-playing{display:none;margin:6px 10px;background:#111;color:#fff;padding:8px 10px;border-radius:10px;font-size:13px;align-items:center;justify-content:space-between}
-.now-playing.show{display:flex}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:flex-end;justify-content:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px}
+.top h1{font-size:34px;font-weight:900;color:#E8B44A;letter-spacing:1px}
+.top h1 span{font-size:22px}
+.dots-btn{background:#1A1A1A;color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px;font-weight:900}
+.sub{padding:0 16px 10px;font-size:15px;color:#999}
+.search-box{margin:0 16px;background:#111;border:2px solid #333;border-radius:14px;display:flex;align-items:center;padding:12px;gap:8px;transition:.3s}
+.search-box.active{border-color:#E8B44A;background:#1A1505}
+.search-box.active-2{border-color:#4AA8FF;background:#0A1520}
+.search-box.active-3{border-color:#C85AB8;background:#1A0A18}
+.search-box input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:14px}
+.search-box input::placeholder{color:#777}
+.tabs{display:flex;gap:10px;padding:14px 16px 8px;align-items:center}
+.tabs button{background:#1A1A1A;color:#aaa;padding:8px 18px;border-radius:20px;font-size:14px;font-weight:700}
+.tabs button.active{background:#E8B44A;color:#111}
+#catLabel{padding:0 16px;font-size:13px;color:#888}
+#catLabel b{color:#E8B44A}
+.big-card{margin:10px 16px;background:#161616;border:2px solid #222;border-radius:20px;overflow:hidden;transition:.3s}
+.big-card.search-mode{border-color:#E8B44A}
+.big-card .cover{height:190px;background:linear-gradient(135deg,#E8B44A,#C94A5A);display:flex;align-items:center;justify-content:center;font-size:70px;position:relative}
+.big-card .cover .dur{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.7);padding:4px 10px;border-radius:12px;font-size:12px}
+.big-card .info{padding:14px}
+.big-card .info b{font-size:20px;display:block}
+.big-card .info span{font-size:13px;color:#999}
+.big-card .actions{display:flex;gap:8px;margin-top:12px}
+.big-card .actions button{flex:1;padding:11px;border-radius:12px;font-weight:800;font-size:14px}
+.play-btn{background:#E8B44A;color:#111}
+.down-btn{background:#222;color:#fff}
+.list{padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.small-card{background:#161616;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center}
+.small-card .ico{width:52px;height:52px;background:#222;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.small-card .txt{flex:1}
+.small-card .txt b{font-size:14px;display:block}
+.small-card .txt span{font-size:12px;color:#888}
+.small-card .p{width:38px;height:38px;border-radius:50%;background:#E8B44A;color:#111;font-size:16px}
+.footer{margin:18px 16px 0;background:#111;border-radius:14px;padding:14px;text-align:center}
+.footer b{color:#E8B44A}
+.footer button{width:100%;margin-top:10px;background:#E8B44A;color:#111;padding:11px;border-radius:10px;font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px;max-height:85vh;overflow:auto;position:relative}
-.modal-box h2{font-size:20px;margin-bottom:10px;padding-right:30px}
-.close-x{position:absolute;top:12px;right:14px;background:#eee;width:32px;height:32px;border-radius:50%;font-size:18px}
-.close{width:100%;padding:11px;background:#111;color:#fff;border-radius:10px;font-size:15px;font-weight:700;margin-top:12px}
-.row{display:flex;justify-content:space-between;background:#f6f6f6;padding:10px;border-radius:10px;margin-bottom:6px;font-weight:600;font-size:14px}
-.row.selected-row{background:#FFF3CD;border:2px solid #FFD700}
-input,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px;font-size:14px}
+.modal-box{background:#161616;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px;max-height:85vh;overflow:auto;position:relative;color:#fff}
+.modal-box h2{margin-bottom:12px}
+.close-x{position:absolute;top:12px;right:14px;background:#222;color:#fff;width:32px;height:32px;border-radius:50%}
+.menu-item{display:flex;justify-content:space-between;background:#222;padding:14px;border-radius:12px;margin-bottom:8px;font-weight:700}
+.menu-item small{color:#999;font-weight:400}
+.close{width:100%;padding:11px;background:#E8B44A;color:#111;border-radius:10px;font-weight:800;margin-top:10px}
+input,select{width:100%;padding:11px;background:#222;border:1px solid #333;color:#fff;border-radius:10px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;background:#222;padding:11px;border-radius:10px;margin-bottom:6px;font-size:14px}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.stat{background:#F6F6F6;padding:12px;border-radius:12px;text-align:center}
+.stat{background:#222;padding:12px;border-radius:12px;text-align:center}
 .stat b{font-size:20px;display:block}
-.stat span{font-size:12px;color:#666}
-.pending{border:1px solid #FFE08A;background:#FFF8E1;padding:10px;border-radius:12px;margin-bottom:8px}
-.badge{font-size:11px;padding:3px 7px;border-radius:12px;font-weight:800}
-.badge-warn{background:#FFE08A}
-.badge-ok{background:#8FC96A}
+.stat span{font-size:12px;color:#999}
 </style>
 </head>
 <body>
-<div class="top"><span class="trumpet">🎺</span><h1>BEATS</h1></div>
-<div class="top-bar">
-  <div class="lang-vertical"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-ar" onclick="setLang('ar')">AR</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
-  <button class="login" onclick="openModal('loginModal')" data-i18n="login">Login</button>
-  <button class="credits-btn" onclick="openModal('userModal')"><span id="creditsLabel">100 Credits</span> ⭐</button>
-  <button class="free" onclick="openModal('signupModal')" data-i18n="free">Free</button>
-</div>
-<div class="info"><h2><span data-i18n="royalty">Royalty-free Music</span><span style="color:#111;font-size:22px">+18,000 beats</span></h2><p><span data-i18n="play">Play</span> • <span data-i18n="download">Download</span> • <span data-i18n="freeSounds">Free sounds</span></p></div>
-<div class="du"><button class="down" onclick="openDownload()"><span class="arrow">⬇</span> <span data-i18n="download">Download</span></button><button class="up" onclick="openModal('termsModal')"><span data-i18n="upload">Upload</span> <span class="arrow">⬆</span></button></div>
-<div class="search-compact"><span>🔍</span><input id="searchInput" oninput="onSearch()" placeholder="Search beats..."><button class="clear-search" id="clearSearchBtn" onclick="clearSearch()">✕</button></div>
-<div class="two"><div onclick="switchTab('bg')" data-i18n="bgSounds">Background Sounds</div><div class="explore-btn"><b onclick="event.stopPropagation();scrollStrip(-1)">‹</b><span onclick="scrollStrip(1)" data-i18n="explore">Explore</span><b onclick="event.stopPropagation();scrollStrip(1)">›</b></div></div>
-<div class="tabs"><button id="tabBeats" class="active-beats" onclick="switchTab('beats')">🎵 Beats</button><button id="tabBg" onclick="switchTab('bg')">🎬 Background for Videos</button></div>
-<div class="models-strip" id="modelsStrip"><div class="models-header"><h3 id="stripTitle">🔥 Trending Beats • Swipe →</h3><span style="font-size:12px;color:#999">Swipe →</span></div><div class="models-scroll" id="modelsList"></div><div id="emptyBox" style="display:none"></div></div>
-<div class="now-playing" id="nowPlaying"><span id="npText">🎵 Playing...</span><button onclick="stopAudio()" style="background:#fff;color:#111;padding:4px 10px;border-radius:8px">⏹ Stop</button></div>
-<div class="bottom-black"><p data-i18n="uploadText">Upload your song, background, AI, sounds to success and earn <b style="color:#FFD700">credits and money.</b></p><button class="big-up" onclick="openModal('termsModal')">⬆</button></div>
-<button class="price-btn" onclick="openModal('priceModal')" data-i18n="pricePlans">Price / credits plans</button>
-<button class="admin-btn" onclick="openModal('adminLoginModal')">🔒 Admin Dashboard - For Owner Only</button>
-<audio id="audioPlayer" preload="none"></audio>
+<div class="top"><h1>🎵 BEATS</h1><button class="dots-btn" onclick="openModal('menuModal')">⋮</button></div>
+<div class="sub">Royalty-free music & sounds</div>
+<div class="search-box" id="searchBox"><span>🔍</span><input id="searchInput" oninput="onSearch()" placeholder="Search : name / song / category"><span onclick="clearSearch()" style="color:#999;cursor:pointer">✕</span></div>
+<div class="tabs"><button id="btnAll" class="active" onclick="setCat('All')">All</button><button id="btnTrap" onclick="setCat('Trap')">Trap</button><button id="btnAfro" onclick="setCat('Afro')">Afro</button><button id="btnLoFi" onclick="setCat('Lo-Fi')">Lo-Fi</button></div>
+<div id="catLabel">Category: <b id="catName">All</b> • <span id="catCount">5 beats</span></div>
+<div class="big-card" id="bigCard"></div>
+<div class="list" id="listBox"></div>
+<div class="footer">Not member yet? <b>Signup - For more options</b><button onclick="openModal('signupModal')">Signup Free - Get 100 Credits</button><p style="font-size:12px;color:#777;margin-top:8px">1000 Credits = 1 USD • All tracks MAX 5 min</p></div>
+<audio id="audioPlayer"></audio>
 
-<!-- USER DASHBOARD - واجهة الزبون -->
-<div class="modal" id="userModal" onclick="if(event.target===this) closeModal('userModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('userModal')">✕</button><h2>👤 My Account</h2>
-<div style="display:flex;gap:10px;align-items:center;background:#F6F6F6;padding:12px;border-radius:12px"><div style="width:48px;height:48px;background:#E8934A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px">👤</div><div><b id="userName">Demo User</b><br><span style="font-size:12px;color:#666">demo@beats.com • Artist</span><br><span class="badge badge-ok">✓ Verified</span></div></div>
-<div class="stat-grid"><div class="stat"><b>100</b><span>Credits Balance</span></div><div class="stat"><b style="color:#4CAF50">$1.20</b><span>Earnings</span></div><div class="stat"><b>2</b><span>My Uploads</span></div><div class="stat"><b>12</b><span>Downloads</span></div></div>
-<h3>💳 Payment / Payout</h3><div class="row"><span>PayPal / Bank</span><span>Connected ✓</span></div><div class="row"><span>Withdraw Min</span><span>1000 Credits = 1 USD</span></div><button class="close" onclick="alert('Withdraw request sent! You will receive money in 3 days.')">💵 Withdraw My Money</button><button class="close" style="background:#eee;color:#111" onclick="closeModal('userModal')">Close</button></div></div>
+<!-- MENU - النقط الفوق فيهم كولشي -->
+<div class="modal" id="menuModal" onclick="if(event.target===this) closeModal('menuModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('menuModal')">✕</button><h2>⋮ Menu</h2>
+<div class="menu-item" onclick="closeModal('menuModal');openModal('signupModal')"><span>✨ Signup</span><small>Get 100 Credits Free →</small></div>
+<div class="menu-item" onclick="closeModal('menuModal');openModal('loginModal')"><span>👤 Signin / Login</span><small>→</small></div>
+<div class="menu-item" onclick="closeModal('menuModal');openModal('langModal')"><span>🌍 Language</span><small id="langNow">EN →</small></div>
+<div class="menu-item" onclick="closeModal('menuModal');openModal('priceModal')"><span>⭐ VIP / Credits</span><small>Buy Credits →</small></div>
+<div class="menu-item" onclick="closeModal('menuModal');openModal('userModal')"><span>💰 My Account & Earnings</span><small>→</small></div>
+<div class="menu-item" onclick="closeModal('menuModal');openModal('adminLoginModal')"><span>🔒 Admin Dashboard</span><small>Owner Only →</small></div>
+<div class="menu-item" onclick="closeModal('menuModal');openModal('termsModal')"><span>⬆ Upload Song</span><small>Max 5 min →</small></div>
+<button class="close" onclick="closeModal('menuModal')">Close</button></div></div>
 
-<!-- ADMIN LOGIN -->
-<div class="modal" id="adminLoginModal" onclick="if(event.target===this) closeModal('adminLoginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminLoginModal')">✕</button><h2>🔒 Admin Login</h2><p style="font-size:13px;color:#666">For owner only. Demo password: <b>admin123</b></p><input type="password" id="adminPass" placeholder="Admin Password"><button class="close" onclick="checkAdmin()">Enter Admin Dashboard →</button></div></div>
+<div class="modal" id="langModal" onclick="if(event.target===this) closeModal('langModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('langModal')">✕</button><h2>🌍 Language</h2><div class="menu-item" onclick="setLang('en');closeModal('langModal')">English <span>EN</span></div><div class="menu-item" onclick="setLang('ar');closeModal('langModal')">العربية <span>AR</span></div><div class="menu-item" onclick="setLang('fr');closeModal('fr');closeModal('langModal')">Français <span>FR</span></div></div></div>
+<div class="modal" id="userModal" onclick="if(event.target===this) closeModal('userModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('userModal')">✕</button><h2>👤 My Account</h2><div style="background:#222;padding:12px;border-radius:12px"><b id="userName">Demo User</b><br><span style="color:#999;font-size:13px">demo@beats.com</span></div><div class="stat-grid"><div class="stat"><b>100</b><span>Credits</span></div><div class="stat"><b style="color:#4CAF50">$1.20</b><span>Earnings</span></div><div class="stat"><b>2</b><span>Uploads</span></div><div class="stat"><b>12</b><span>Downloads</span></div></div><h3>💳 Payment / Payout</h3><div class="row"><span>PayPal / Bank</span><span>Connected ✓</span></div><button class="close" onclick="alert('Withdraw request sent!')">💵 Withdraw My Money</button><button class="close" style="background:#222;color:#fff" onclick="closeModal('userModal')">Close</button></div></div>
+<div class="modal" id="adminLoginModal" onclick="if(event.target===this) closeModal('adminLoginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminLoginModal')">✕</button><h2>🔒 Admin Login</h2><p style="color:#999;font-size:13px">Demo password: <b>admin123</b></p><input type="password" id="adminPass" placeholder="Admin Password"><button class="close" onclick="checkAdmin()">Enter Admin →</button></div></div>
+<div class="modal" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminModal')">✕</button><h2>🛠 Admin Dashboard</h2><div class="stat-grid"><div class="stat"><b>1,240</b><span>Users</span></div><div class="stat"><b>18,432</b><span>Beats</span></div><div class="stat"><b style="color:#4CAF50">$342</b><span>Revenue</span></div><div class="stat"><b style="color:#FF9800">3</b><span>Pending</span></div></div><h3>⏳ Pending - Need Review</h3><div style="background:#2A2005;padding:10px;border-radius:12px;margin-bottom:8px"><b>🎵 Summer Trap - Ahmed • 3:20</b><br><div style="display:flex;gap:6px;margin-top:8px"><button onclick="alert('Approved!')" style="flex:1;background:#4CAF50;color:#fff;padding:8px;border-radius:8px">✓ Approve</button><button onclick="alert('Rejected - Copyright')" style="flex:1;background:#E53935;color:#fff;padding:8px;border-radius:8px">✕ Reject</button></div></div><h3>⚖️ Legality</h3><div class="row"><span>Copyright Reports</span><span style="color:#FF5252">1</span></div><div class="row"><span>Removed</span><span>12</span></div><button class="close" style="background:#222;color:#fff" onclick="closeModal('adminModal')">Close Admin</button></div></div>
+<div class="modal" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('loginModal')">✕</button><h2>Signin 👋</h2><input id="loginEmail" placeholder="Email"><input type="password" placeholder="Password"><button class="close" onclick="doLogin()">Login & See My Account →</button></div></div>
+<div class="modal" id="signupModal" onclick="if(event.target===this) closeModal('signupModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('signupModal')">✕</button><h2>Signup Free ✨</h2><input id="signupName" placeholder="Full Name"><input placeholder="Email"><input type="password" placeholder="Password"><button class="close" onclick="doSignup()">Signup Free & Get 100 Credits</button></div></div>
+<div class="modal" id="priceModal" onclick="if(event.target===this) closeModal('priceModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('priceModal')">✕</button><h2>⭐ VIP / Credits</h2><div class="row"><span>500 Credits - VIP</span><span>1 USD</span></div><div class="row"><span>3000 Credits - PRO</span><span>5 USD</span></div><button class="close" style="background:#222;color:#fff" onclick="closeModal('priceModal')">Close</button></div></div>
+<div class="modal" id="termsModal" onclick="if(event.target===this) closeModal('termsModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('termsModal')">✕</button><h2>📜 Upload Conditions</h2><div style="background:#2A2005;padding:12px;border-radius:10px;font-size:13px;line-height:1.6">1. Original Only<br>2. No Copyright<br>3. MAX 5 MIN - Min 15 sec<br>4. You earn 70%</div><label style="display:flex;gap:8px;margin-top:10px;font-size:13px"><input type="checkbox" id="agreeCheck" style="width:18px"> I agree</label><button class="close" onclick="goUpload()">I Agree & Upload →</button></div></div>
+<div class="modal" id="uploadModal" onclick="if(event.target===this) closeModal('uploadModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('uploadModal')">✕</button><h2>Upload Song 🎵</h2><input placeholder="Song name"><input id="uploadPrice" placeholder="Your Selling Price - e.g. 45 Credits"><input type="file" accept="audio/*"><p style="font-size:12px;color:#FF9800">⏱ MAX 5 MIN - Longer = Rejected</p><button class="close" onclick="doUpload()">Upload Free →</button></div></div>
 
-<!-- ADMIN DASHBOARD - صفحة الادمين -->
-<div class="modal" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminModal')">✕</button><h2>🛠 Admin Dashboard</h2><p style="font-size:13px;color:#666">Welcome back, Owner. Here is where your project stands:</p>
-<div class="stat-grid"><div class="stat"><b>1,240</b><span>Total Users</span></div><div class="stat"><b>18,432</b><span>Total Beats</span></div><div class="stat"><b style="color:#4CAF50">$342</b><span>Revenue This Month</span></div><div class="stat"><b style="color:#E65100">3</b><span>Pending Review</span></div></div>
-<h3>⏳ Pending Songs - Need Review</h3>
-<div class="pending"><b>🎵 New Beat - "Summer Trap"</b><br><span style="font-size:12px">By: Ahmed • 3:20 • Max 5 min ✓ • Original ?</span><br><div style="display:flex;gap:6px;margin-top:8px"><button onclick="alert('Approved! Song is now live.')" style="flex:1;background:#4CAF50;color:#fff;padding:8px;border-radius:8px">✓ Approve</button><button onclick="alert('Rejected - Copyright issue')" style="flex:1;background:#E53935;color:#fff;padding:8px;border-radius:8px">✕ Reject - Copyright</button></div></div>
-<div class="pending"><b>🎬 Background - "Ocean Calm"</b><br><span style="font-size:12px">By: Sara • 0:55 • Max 5 min ✓</span><br><div style="display:flex;gap:6px;margin-top:8px"><button onclick="alert('Approved!')" style="flex:1;background:#4CAF50;color:#fff;padding:8px;border-radius:8px">✓ Approve</button><button onclick="alert('Rejected')" style="flex:1;background:#E53935;color:#fff;padding:8px;border-radius:8px">✕ Reject</button></div></div>
-<h3>⚖️ Legality Control</h3><div class="row"><span>Copyright Reports</span><span style="color:#E53935">1 Report</span></div><div class="row"><span>AI Labeled Tracks</span><span>245</span></div><div class="row"><span>Removed for Violation</span><span>12</span></div>
-<button class="close" onclick="alert('Report exported!')">📊 Export Report</button><button class="close" style="background:#eee;color:#111" onclick="closeModal('adminModal')">Close Admin</button></div></div>
-
-<div class="modal" id="downloadModal" onclick="if(event.target===this) closeModal('downloadModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('downloadModal')">✕</button><h2>⬇ Download Beats</h2><div id="downloadList"></div><button class="close" style="background:#eee;color:#111" onclick="closeModal('downloadModal')">Close</button></div></div>
-<div class="modal" id="bgModal" onclick="if(event.target===this) closeModal('bgModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('bgModal')">✕</button><h2>🎧 Background Sounds</h2><div class="row"><span>🌊 Ocean Waves<br><small>Free</small></span><button onclick="playBg('Ocean Waves')" style="background:#111;color:#fff;padding:8px 12px;border-radius:8px">▶ Play</button></div><button class="close" onclick="closeModal('bgModal');switchTab('bg')">See All in Strip →</button></div></div>
-<div class="modal" id="uploadModal" onclick="if(event.target===this) closeModal('uploadModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('uploadModal')">✕</button><h2>Upload Song 🎵</h2><span style="background:#8FC96A;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:800">✅ Upload is FREE</span><div style="background:#E8F5FF;padding:10px;border-radius:10px;font-size:13px;margin:8px 0">Price = What buyers pay YOU. You earn 70%.</div><input placeholder="Song name"><select><option>🎵 Full Song - Max 5 min</option><option>🎬 Background - Max 5 min</option></select><input id="uploadPrice" placeholder="Your Selling Price - e.g. 45 Credits"><input type="file" accept="audio/*"><p style="font-size:12px;color:#E65100;font-weight:700">⏱ ALL TRACKS MAX 5 MIN. Longer = Rejected.</p><button class="close" onclick="doUpload()">Upload Free & Publish →</button></div></div>
-<div class="modal" id="creditsModal" onclick="if(event.target===this) closeModal('creditsModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('creditsModal')">✕</button><h2>⭐ My Credits</h2><div style="text-align:center;padding:14px;background:#FFF3CD;border-radius:12px"><div style="font-size:36px;font-weight:900">100</div><div>Credits</div></div><button class="close" onclick="closeModal('creditsModal');openModal('userModal')">See My Account →</button></div></div>
-<div class="modal" id="termsModal" onclick="if(event.target===this) closeModal('termsModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('termsModal')">✕</button><h2>📜 Upload Conditions</h2><div style="background:#FFF8E1;padding:12px;border-radius:10px;font-size:13px;line-height:1.6"><b>1. Original Only</b><br><b>2. No Copyright</b><br><b>3. Quality MP3/WAV</b><br><b>4. No Hate</b><br><b>5. AI must be labeled</b><br><b>6. ⏱ ALL MAX 5 MIN - Min 15 sec</b><br><b>7. You earn 70%</b></div><label style="display:flex;gap:8px;margin-top:10px;font-size:13px"><input type="checkbox" id="agreeCheck" style="width:18px"> I agree</label><button class="close" onclick="goUpload()">I Agree & Upload →</button></div></div>
-<div class="modal" id="priceModal" onclick="if(event.target===this) closeModal('priceModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('priceModal')">✕</button><h2>💰 Earn credits & money?</h2><p>Sign up: +100 Credits<br>1000 Credits = 1 USD</p><div class="row"><span>500 Credits - VIP</span><span>1 USD</span></div><div class="row"><span>3000 Credits - PRO</span><span>5 USD</span></div><button class="close" onclick="closeModal('priceModal')">Close</button></div></div>
-<div class="modal" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('loginModal')">✕</button><h2>Login 👋</h2><input id="loginEmail" placeholder="Email"><input type="password" placeholder="Password"><button class="close" onclick="doLogin()">Login & See My Account →</button></div></div>
-<div class="modal" id="signupModal" onclick="if(event.target===this) closeModal('signupModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('signupModal')">✕</button><h2>Sign up Free ✨</h2><input id="signupName" placeholder="Full Name"><input placeholder="Email"><input type="password" placeholder="Password"><button class="close" onclick="doSignup()">Sign up Free & Get 100 Credits</button></div></div>
 <script>
-let selectedBeat=null, currentPlaying=null, currentTab='beats';
-const beats=[{name:'Casablanca Night',cat:'Trap',emoji:'🌙',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',credits:'Free',dur:'3:12'},{name:'Afro Summer',cat:'Afro',emoji:'☀️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',credits:'20 Credits',dur:'2:45'},{name:'My Heart',cat:'Romantic',emoji:'❤️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',credits:'45 Credits',dur:'4:10'},{name:'Hip Hop Flow',cat:'Hip Hop',emoji:'🎤',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',credits:'30 Credits',dur:'3:30'},{name:'Chill Vibes',cat:'Lo-Fi',emoji:'🎧',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',credits:'Free',dur:'2:20'}];
-const bgTracks=[{name:'Ocean Waves',cat:'Nature • Video',emoji:'🌊',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',credits:'Free',dur:'0:60'},{name:'Rain Relax',cat:'Calm • Vlog',emoji:'🌧️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',credits:'Free',dur:'0:45'},{name:'Fireplace Warm',cat:'Cozy • Podcast',emoji:'🔥',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',credits:'10 Credits',dur:'0:50'},{name:'City Night',cat:'Urban • Reels',emoji:'🌃',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',credits:'15 Credits',dur:'0:30'}];
-const dict={en:{login:"Login",free:"Free",royalty:"Royalty-free Music",play:"Play",download:"Download",freeSounds:"Free sounds",upload:"Upload",bgSounds:"Background Sounds",explore:"Explore",pricePlans:"Price / credits plans",credits:"100 Credits",uploadText:"Upload your song, background, AI, sounds to success and earn credits and money."},ar:{login:"دخول",free:"مجاني",royalty:"موسيقى بدون حقوق",play:"تشغيل",download:"تحميل",freeSounds:"أصوات مجانية",upload:"رفع",bgSounds:"أصوات خلفية",explore:"استكشف",pricePlans:"أسعار / خطط الرصيد",credits:"100 رصيد",uploadText:"ارفع أغنيتك واربح رصيد وفلوس."},fr:{login:"Connexion",free:"Gratuit",royalty:"Musique libre de droits",play:"Lecture",download:"Télécharger",freeSounds:"Sons gratuits",upload:"Téléverser",bgSounds:"Sons de fond",explore:"Explorer",pricePlans:"Prix / plans de crédits",credits:"100 Crédits",uploadText:"Téléversez et gagnez des crédits et de l'argent."}};
-function setLang(l){localStorage.setItem('beats_lang',l);document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(dict[l][k])el.innerHTML=dict[l][k];});document.getElementById('creditsLabel').innerText=dict[l].credits;document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-ar').classList.toggle('active',l==='ar');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.dir=l==='ar'?'rtl':'ltr';}
-function switchTab(tab){currentTab=tab;document.getElementById('tabBeats').className=tab==='beats'?'active-beats':'';document.getElementById('tabBg').className=tab==='bg'?'active-bg':'';document.getElementById('stripTitle').innerText=tab==='beats'?'🔥 Trending Beats • Swipe →':'🎬 Background for Videos • Swipe →';renderModels();document.getElementById('modelsStrip').scrollIntoView({behavior:'smooth'});}
-function onSearch(){const v=document.getElementById('searchInput').value;document.getElementById('clearSearchBtn').classList.toggle('show',v.length>0);renderModels();}
-function clearSearch(){document.getElementById('searchInput').value='';document.getElementById('clearSearchBtn').classList.remove('show');renderModels();}
-function renderModels(){const q=(document.getElementById('searchInput').value||'').toLowerCase().trim();const source=currentTab==='beats'?beats:bgTracks;const filtered=q==='' ? source : source.filter(m=>m.name.toLowerCase().includes(q)||m.cat.toLowerCase().includes(q));const box=document.getElementById('emptyBox');if(filtered.length===0){document.getElementById('modelsList').innerHTML='';box.style.display='block';box.innerHTML=`<div style="text-align:center;padding:14px;background:#fff;border-radius:10px">No results for "<b>${q}</b>"<br><button onclick="clearSearch()" style="background:#111;color:#fff;padding:8px 14px;border-radius:8px;margin-top:8px">Show All</button></div>`;}else{box.style.display='none';document.getElementById('modelsList').innerHTML=filtered.map(m=>`<div class="model-card ${currentTab==='bg'?'bg-card':''} ${selectedBeat===m.name?'selected':''}" onclick="selectBeat('${m.name}')"><div class="cover">${m.emoji}</div><div class="txt"><b>${m.name}</b><span>${m.cat} • ⏱ ${m.dur} • ${m.credits}</span><button class="play ${currentPlaying===m.name?'playing':''}" onclick="event.stopPropagation();togglePlay('${m.name}')"> ${currentPlaying===m.name?'⏸ Pause':'▶ Play'}</button><button onclick="event.stopPropagation();selectBeat('${m.name}');openDownload()" style="width:100%;margin-top:4px;background:#eee;padding:5px;border-radius:7px;font-size:11px">⬇ Download</button></div></div>`).join('');}}
-function selectBeat(name){selectedBeat=name;renderModels();}
-function scrollStrip(dir){const el=document.getElementById('modelsList');const max=el.scrollWidth-el.clientWidth;if(dir===1&&el.scrollLeft>=max-10){el.scrollTo({left:0,behavior:'smooth'});}else if(dir===-1&&el.scrollLeft<=10){el.scrollTo({left:max,behavior:'smooth'});}else{el.scrollBy({left:dir*160,behavior:'smooth'});}}
-function togglePlay(name){const audio=document.getElementById('audioPlayer');const all=[...beats,...bgTracks];const m=all.find(x=>x.name===name);if(currentPlaying===name){audio.pause();currentPlaying=null;document.getElementById('nowPlaying').classList.remove('show');}else{audio.src=m.audio;audio.play();currentPlaying=name;document.getElementById('npText').innerText='🎵 Playing: '+name;document.getElementById('nowPlaying').classList.add('show');}renderModels();}
-function stopAudio(){document.getElementById('audioPlayer').pause();currentPlaying=null;document.getElementById('nowPlaying').classList.remove('show');renderModels();}
-function playBg(name){closeModal('bgModal');switchTab('bg');togglePlay(name);}
-function openDownload(){renderDownloadList();openModal('downloadModal');}
-function renderDownloadList(){const all=[...beats,...bgTracks];let list=[...all];if(selectedBeat)list.sort((a,b)=>a.name===selectedBeat?-1:b.name===selectedBeat?1:0);document.getElementById('downloadList').innerHTML=list.map(m=>`<div class="row ${selectedBeat===m.name?'selected-row':''}"><span>${m.emoji} ${m.name}<br><small>${m.credits} • ${m.cat}</small></span><button onclick="downloadBeat('${m.name}')" style="background:#111;color:#fff;padding:8px 12px;border-radius:8px">Download</button></div>`).join('');}
-function downloadBeat(name){selectedBeat=name;renderDownloadList();alert('Downloading: '+name);const a=document.createElement('a');const all=[...beats,...bgTracks];a.href=all.find(m=>m.name===name).audio;a.download=name+'.mp3';a.target='_blank';a.click();}
-function doUpload(){const price=document.getElementById('uploadPrice').value||'45';alert('Uploaded FREE! ✅\nSent to Admin for review.\nYou set price: '+price+' Credits\nYou earn 70% = '+(Math.round(price*0.7))+' Credits per sale.');closeModal('uploadModal');}
-function doLogin(){const email=document.getElementById('loginEmail').value||'demo@beats.com';document.getElementById('userName').innerText=email.split('@')[0];closeModal('loginModal');openModal('userModal');}
-function doSignup(){const name=document.getElementById('signupName').value||'New Artist';document.getElementById('userName').innerText=name;closeModal('signupModal');openModal('userModal');alert('Welcome '+name+'! You got 100 Credits free!');}
-function checkAdmin(){if(document.getElementById('adminPass').value==='admin123'){closeModal('adminLoginModal');openModal('adminModal');}else{alert('Wrong password! Demo is admin123');}}
+let currentCat='All', currentPlaying=null, searchVal='';
+const beats=[
+{name:'Casablanca Night',cat:'Trap',emoji:'🌙',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',credits:'Free',dur:'3:12'},
+{name:'Afro Summer',cat:'Afro',emoji:'☀️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',credits:'20 Credits',dur:'2:45'},
+{name:'My Heart',cat:'Romantic',emoji:'❤️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',credits:'45 Credits',dur:'4:10'},
+{name:'Hip Hop Flow',cat:'Trap',emoji:'🎤',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',credits:'30 Credits',dur:'3:30'},
+{name:'Chill Vibes',cat:'Lo-Fi',emoji:'🎧',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',credits:'Free',dur:'2:20'},
+{name:'Ocean Waves',cat:'Background',emoji:'🌊',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',credits:'Free',dur:'0:60'}
+];
+function setCat(c){currentCat=c;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.getElementById('btn'+(c==='All'?'All':c==='Trap'?'Trap':c==='Afro'?'Afro':'LoFi')).classList.add('active');render();}
+function onSearch(){searchVal=document.getElementById('searchInput').value.toLowerCase().trim();const box=document.getElementById('searchBox');box.classList.remove('active','active-2','active-3');if(searchVal){if(searchVal.includes('trap'))box.classList.add('active');else if(searchVal.includes('afro'))box.classList.add('active-2');else box.classList.add('active-3');document.getElementById('bigCard').classList.add('search-mode');}else{document.getElementById('bigCard').classList.remove('search-mode');}render();}
+function clearSearch(){document.getElementById('searchInput').value='';onSearch();}
+function getFiltered(){let f=beats;if(currentCat!=='All')f=f.filter(b=>b.cat===currentCat);if(searchVal)f=f.filter(b=>b.name.toLowerCase().includes(searchVal)||b.cat.toLowerCase().includes(searchVal));return f;}
+function render(){const f=getFiltered();document.getElementById('catName').innerText=searchVal?`Search: ${searchVal} • ${currentCat}`:currentCat;document.getElementById('catCount').innerText=`${f.length} beats`;if(f.length===0){document.getElementById('bigCard').innerHTML=`<div style="padding:30px;text-align:center">No results<br><button onclick="clearSearch();setCat('All')" style="background:#E8B44A;color:#111;padding:8px 14px;border-radius:8px;margin-top:10px">Show All</button></div>`;document.getElementById('listBox').innerHTML='';return;}const main=f[0];document.getElementById('bigCard').innerHTML=`<div class="cover">${main.emoji}<span class="dur">⏱ ${main.dur}</span></div><div class="info"><b>${main.name}</b><span>${main.cat} • ${main.credits} • Category: ${main.cat}</span><div class="actions"><button class="play-btn" onclick="togglePlay('${main.name}')">${currentPlaying===main.name?'⏸ Pause':'▶ Play'}</button><button class="down-btn" onclick="downloadBeat('${main.name}')">⬇ Download</button></div></div>`;document.getElementById('listBox').innerHTML=f.slice(1).map(m=>`<div class="small-card"><div class="ico">${m.emoji}</div><div class="txt"><b>${m.name}</b><span>${m.cat} • ${m.dur} • ${m.credits}</span></div><button class="p" onclick="togglePlay('${m.name}')">${currentPlaying===m.name?'⏸':'▶'}</button></div>`).join('');}
+function togglePlay(name){const a=document.getElementById('audioPlayer');const m=beats.find(x=>x.name===name);if(currentPlaying===name){a.pause();currentPlaying=null;}else{a.src=m.audio;a.play();currentPlaying=name;}render();}
+function downloadBeat(name){alert('Downloading: '+name);const a=document.createElement('a');a.href=beats.find(m=>m.name===name).audio;a.download=name+'.mp3';a.target='_blank';a.click();}
+function setLang(l){document.getElementById('langNow').innerText=l.toUpperCase()+' →';document.documentElement.dir=l==='ar'?'rtl':'ltr';alert('Language: '+l);}
+function doLogin(){const e=document.getElementById('loginEmail').value||'demo@beats.com';document.getElementById('userName').innerText=e.split('@')[0];closeModal('loginModal');openModal('userModal');}
+function doSignup(){const n=document.getElementById('signupName').value||'New Artist';document.getElementById('userName').innerText=n;closeModal('signupModal');openModal('userModal');alert('Welcome '+n+'! You got 100 Credits!');}
+function checkAdmin(){if(document.getElementById('adminPass').value==='admin123'){closeModal('adminLoginModal');openModal('adminModal');}else alert('Wrong! Demo: admin123');}
+function goUpload(){if(!document.getElementById('agreeCheck').checked){alert('Agree first!');return;}closeModal('termsModal');openModal('uploadModal');}
+function doUpload(){const p=document.getElementById('uploadPrice').value||'45';alert('Uploaded FREE! Sent to Admin for review.\nPrice: '+p+' Credits, You earn 70%');closeModal('uploadModal');}
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
-function goUpload(){if(!document.getElementById('agreeCheck').checked){alert('Please agree first!');return;}closeModal('termsModal');openModal('uploadModal');}
-renderModels();setLang(localStorage.getItem('beats_lang')||'en');
+render();
 </script>
 </body>
 </html>
