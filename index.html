@@ -19,22 +19,28 @@ button{cursor:pointer;border:0}
 .search-box.search-trap{border-color:#E8B44A}
 .search-box.search-afro{border-color:#4AA8FF}
 .search-box.search-other{border-color:#C85AB8}
-.cat-single{margin:10px 16px;background:#1A1A1A;border:1px solid #333;border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:14px}
+/* FIX 3: Category ثابتة والليست كتطلع من تحتها */
+.cat-single{margin:10px 16px 0;background:#1A1A1A;border:1px solid #333;border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:14px;position:sticky;top:0;z-index:20}
 .cat-single b{color:#E8B44A}
-.list{padding:6px 16px;display:flex;flex-direction:column;gap:8px}
-.song-row{background:#161616;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.song-row.playing{border:1px solid #E8B44A}
+.list{padding:8px 16px 6px;display:flex;flex-direction:column;gap:8px;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.song-row{background:#161616;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:2px solid transparent;transition:.15s}
+/* FIX 1: المختارة فقط هي اللي عندها إطار */
+.song-row.selected{border-color:#E8B44A;background:#1E1A0F}
+.song-row.playing{border-color:#333}
+.song-row.selected.playing{border-color:#E8B44A}
 .song-row b{font-size:14px;display:block}
 .song-row span{font-size:11px;color:#888}
 .song-row .arr{color:#E8B44A;font-size:18px}
 .footer{margin:16px;background:#111;border-radius:12px;padding:12px;text-align:center;font-size:13px}
 .footer button{width:100%;margin-top:8px;background:#E8B44A;color:#111;padding:10px;border-radius:10px;font-weight:800;font-size:13px}
-.now-playing{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#1A1A1A;border-top:2px solid #E8B44A;padding:10px 14px;z-index:90;align-items:center;gap:10px}
+/* FIX 2: أزرار كبار وقراب للوسط */
+.now-playing{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#1A1A1A;border-top:2px solid #E8B44A;padding:10px 12px;z-index:90;align-items:center;gap:6px;justify-content:center}
 .now-playing.show{display:flex}
-.now-playing .np-info{flex:1;min-width:0}
+.now-playing .np-info{flex:1;min-width:0;text-align:left}
 .now-playing .np-info b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .now-playing .np-info span{font-size:11px;color:#E8B44A}
-.now-playing button{padding:8px 12px;border-radius:8px;font-weight:800;font-size:12px}
+.now-playing button{padding:12px 18px;border-radius:12px;font-weight:800;font-size:14px;min-width:86px}
 .np-pause{background:#E8B44A;color:#111}
 .np-stop{background:#333;color:#fff}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:flex-end;justify-content:center}
@@ -73,21 +79,11 @@ input,select{width:100%;padding:11px;background:#222;border:1px solid #333;color
 <div class="cat-single" id="catSingle">Category: <b id="catName">All</b></div>
 <div class="list" id="listBox"></div>
 <div class="footer" id="publicFooter"><span data-i18n="notMember">Not member yet? Signup - For more options</span><button onclick="openModal('signupModal')" data-i18n="signupFree">Signup Free</button><p style="font-size:11px;color:#777;margin-top:6px" data-i18n="max5">All tracks MAX 5 min</p></div>
-
-<!-- NOW PLAYING BAR - شريط التحكم في الموسيقى -->
-<div class="now-playing" id="nowPlaying">
-<div class="np-info"><b id="npName">Song</b><span id="npStatus">▶ Playing...</span></div>
-<button class="np-pause" id="npPauseBtn" onclick="togglePause()">⏸ Pause</button>
-<button class="np-stop" onclick="stopAudio()">⏹ Stop</button>
-</div>
+<div class="now-playing" id="nowPlaying"><div class="np-info"><b id="npName">Song</b><span id="npStatus">▶ Playing...</span></div><button class="np-pause" id="npPauseBtn" onclick="togglePause()">⏸ Pause</button><button class="np-stop" onclick="stopAudio()">⏹ Stop</button></div>
 <audio id="audioPlayer"></audio>
-
 <div class="modal" id="menuModal" onclick="if(event.target===this) closeModal('menuModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('menuModal')">✕</button><h2 data-i18n="menu">Menu</h2><div id="menuContent"></div><button class="close" onclick="closeModal('menuModal')" data-i18n="close">Close</button></div></div>
-
 <div class="modal" id="songModal" onclick="if(event.target===this) closeModal('songModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('songModal')">✕</button><div class="song-mini"><div class="emoji" id="songEmoji">🌙</div><b id="songName">Song</b><span id="songMeta">Trap • 3:12</span><div class="mini-btns"><button id="songPlayBtn" style="background:#E8B44A;color:#111" onclick="requestPlay()" data-i18n="play">▶ Play</button><button style="background:#222;color:#fff" onclick="requestDownload()" data-i18n="download">⬇ Download</button></div><div id="songStopBox" style="display:none;margin-top:8px"><button onclick="stopAudio()" style="width:100%;background:#333;color:#fff;padding:10px;border-radius:10px;font-weight:800" data-i18n="stop">⏹ Stop Music</button></div><p style="font-size:11px;color:#999;margin-top:8px" data-i18n="adNote">Play = Ad 15s • Download = Ad 30s</p></div></div></div>
-
 <div class="modal" id="adModal"><div class="modal-box"><h2>📺 <span data-i18n="ad">Advertisement</span></h2><div class="ad-box"><div style="font-size:30px">📢</div><p id="adText" style="font-size:13px;color:#ccc;margin:6px 0">Your song will start after the ad...</p><div class="timer" id="adTimer">15</div><div class="ad-progress"><div id="adBar"></div></div><p style="font-size:11px;color:#999" data-i18n="adWait">Please wait...</p></div><button class="close" id="adBtn" style="opacity:.4" disabled data-i18n="wait">Wait...</button></div></div>
-
 <div class="modal" id="langModal" onclick="if(event.target===this) closeModal('langModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('langModal')">✕</button><h2 data-i18n="language">Language</h2><div class="lang-row"><button id="l-en" onclick="setLang('en')">English</button><button id="l-ar" onclick="setLang('ar')">العربية</button><button id="l-fr" onclick="setLang('fr')">Français</button></div></div></div>
 <div class="modal" id="userModal" onclick="if(event.target===this) closeModal('userModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('userModal')">✕</button><h2 data-i18n="myAccount">My Account</h2><div style="background:#222;padding:12px;border-radius:12px"><b id="userName">Demo User</b><br><span style="color:#999;font-size:12px" id="userEmail">demo@beats.com</span></div><div class="stat-grid"><div class="stat"><b id="userCredits">100</b><span data-i18n="credits">Credits</span></div><div class="stat"><b style="color:#4CAF50">$1.20</b><span data-i18n="earnings">Earnings</span></div><div class="stat"><b>2</b><span data-i18n="uploads">Uploads</span></div><div class="stat"><b>12</b><span data-i18n="downloads">Downloads</span></div></div><h3 style="font-size:14px" data-i18n="payment">Payment / Payout</h3><div class="row"><span>PayPal / Bank</span><span>Connected ✓</span></div><div class="row"><span>1000 Credits</span><span>= 1 USD</span></div><button class="close" onclick="alert('Withdraw request sent!')" data-i18n="withdraw">Withdraw My Money</button><button class="close" style="background:#222;color:#fff" onclick="closeModal('userModal')" data-i18n="close">Close</button></div></div>
 <div class="modal" id="adminLoginModal" onclick="if(event.target===this) closeModal('adminLoginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminLoginModal')">✕</button><h2>🔒 Admin</h2><p style="color:#999;font-size:12px">Demo: admin123</p><input type="password" id="adminPass" placeholder="Password"><button class="close" onclick="checkAdmin()" data-i18n="enterAdmin">Enter Admin</button></div></div>
@@ -97,7 +93,6 @@ input,select{width:100%;padding:11px;background:#222;border:1px solid #333;color
 <div class="modal" id="priceModal" onclick="if(event.target===this) closeModal('priceModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('priceModal')">✕</button><h2 data-i18n="vip">VIP / Credits</h2><div class="row"><span>500 Credits - VIP</span><span>1 USD</span></div><div class="row"><span>3000 Credits - PRO</span><span>5 USD</span></div><button class="close" style="background:#222;color:#fff" onclick="closeModal('priceModal')" data-i18n="close">Close</button></div></div>
 <div class="modal" id="termsModal" onclick="if(event.target===this) closeModal('termsModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('termsModal')">✕</button><h2 data-i18n="uploadCond">Upload Conditions</h2><div style="background:#2A2005;padding:12px;border-radius:10px;font-size:13px;line-height:1.6" data-i18n="termsText">1. Original Only<br>2. No Copyright<br>3. MAX 5 MIN - Min 15 sec<br>4. You earn 70%</div><label style="display:flex;gap:8px;margin-top:10px;font-size:13px"><input type="checkbox" id="agreeCheck" style="width:18px"><span data-i18n="agree">I agree</span></label><button class="close" onclick="goUpload()" data-i18n="agreeUpload">I Agree & Upload</button></div></div>
 <div class="modal" id="uploadModal" onclick="if(event.target===this) closeModal('uploadModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('uploadModal')">✕</button><h2 data-i18n="upload">Upload Song</h2><input placeholder="Song name"><select><option>Full Song - Max 5 min</option><option>Background - Max 5 min</option></select><input id="uploadPrice" placeholder="Your Selling Price"><input type="file" accept="audio/*"><p style="font-size:12px;color:#FF9800" data-i18n="max5warn">MAX 5 MIN - Longer = Rejected</p><button class="close" onclick="doUpload()" data-i18n="uploadBtn">Upload Free</button></div></div>
-
 <script>
 let isLoggedIn=false, userName='Demo User', searchVal='', selectedSong=null, currentPlaying=null, isPaused=false;
 const beats=[
@@ -116,38 +111,21 @@ fr:{subtitle:"Musique et sons libres de droits",notMember:"Pas encore membre ? I
 let lang='en';
 function t(k){return dict[lang][k]||dict.en[k]||k;}
 function closeAllModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));}
-function setLang(l){
-lang=l;localStorage.setItem('beats_lang',l);
-document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(dict[l][k])el.innerHTML=dict[l][k];});
-document.getElementById('l-en').classList.toggle('active',l==='en');
-document.getElementById('l-ar').classList.toggle('active',l==='ar');
-document.getElementById('l-fr').classList.toggle('active',l==='fr');
-document.documentElement.dir=l==='ar'?'rtl':'ltr';
-document.documentElement.lang=l;
-closeAllModals();
-render();
-updateNowPlayingUI();
-}
+function setLang(l){lang=l;localStorage.setItem('beats_lang',l);document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(dict[l][k])el.innerHTML=dict[l][k];});document.getElementById('l-en').classList.toggle('active',l==='en');document.getElementById('l-ar').classList.toggle('active',l==='ar');document.getElementById('l-fr').classList.toggle('active',l==='fr');document.documentElement.dir=l==='ar'?'rtl':'ltr';document.documentElement.lang=l;closeAllModals();render();updateNowPlayingUI();}
 function openMenu(){let html='';if(!isLoggedIn){html+=`<div class="menu-item" onclick="closeModal('menuModal');openModal('signupModal')"><span>✨ ${t('signupMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('loginModal')"><span>👤 ${t('signinMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('langModal')"><span>🌍 ${t('languageMenu')}</span><small>${lang.toUpperCase()} →</small></div>`;}else{html+=`<div style="background:#222;padding:10px;border-radius:10px;margin-bottom:8px">👤 <b>${userName}</b> • <span style="color:#E8B44A">100 Credits</span></div><div class="menu-item" onclick="closeModal('menuModal');openModal('userModal')"><span>💰 ${t('myAccountMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('termsModal')"><span>⬆ ${t('uploadMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('priceModal')"><span>⭐ ${t('vipMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('langModal')"><span>🌍 ${t('languageMenu')}</span><small>${lang.toUpperCase()} →</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('adminLoginModal')"><span>🔒 ${t('adminMenu')}</span><small>→</small></div><div class="menu-item" onclick="logout()"><span>🚪 ${t('logoutMenu')}</span><small>→</small></div>`;}document.getElementById('menuContent').innerHTML=html;openModal('menuModal');}
-function logout(){isLoggedIn=false;userName='Demo User';stopAudio();closeAllModals();render();}
+function logout(){isLoggedIn=false;userName='Demo User';selectedSong=null;stopAudio();closeAllModals();render();}
 function onSearch(){searchVal=document.getElementById('searchInput').value.toLowerCase().trim();const box=document.getElementById('searchBox');box.classList.remove('search-trap','search-afro','search-other');if(searchVal){if(searchVal.includes('trap')||searchVal.includes('romantic'))box.classList.add('search-trap');else if(searchVal.includes('afro')||searchVal.includes('background'))box.classList.add('search-afro');else box.classList.add('search-other');}render();}
 function clearSearch(){document.getElementById('searchInput').value='';onSearch();}
 function getFiltered(){let f=beats;if(searchVal)f=f.filter(b=>b.name.toLowerCase().includes(searchVal)||b.cat.toLowerCase().includes(searchVal));return f;}
-function render(){const f=getFiltered();let catLabel='All';if(searchVal){const found=f[0];catLabel=found?found.cat:searchVal;}document.getElementById('catName').innerText=catLabel;if(f.length===0){document.getElementById('listBox').innerHTML=`<div style="text-align:center;padding:20px;background:#161616;border-radius:12px">No results<br><button onclick="clearSearch()" style="background:#E8B44A;color:#111;padding:8px 14px;border-radius:8px;margin-top:8px">Show All</button></div>`;return;}document.getElementById('listBox').innerHTML=f.map(m=>`<div class="song-row ${currentPlaying===m.name?'playing':''}" onclick="openSong('${m.name}')"><div><b>${m.emoji} ${m.name} ${currentPlaying===m.name?'🎵':''}</b><span>${m.cat} • ⏱ ${m.dur} ${currentPlaying===m.name?(isPaused?'• Paused':'• Playing'):''}</span></div><span class="arr">›</span></div>`).join('');}
-function openSong(name){selectedSong=beats.find(b=>b.name===name);document.getElementById('songEmoji').innerText=selectedSong.emoji;document.getElementById('songName').innerText=selectedSong.name;document.getElementById('songMeta').innerText=selectedSong.cat+' • ⏱ '+selectedSong.dur;updateSongModalButtons();openModal('songModal');}
+function render(){const f=getFiltered();let catLabel='All';if(searchVal){const found=f[0];catLabel=found?found.cat:searchVal;}document.getElementById('catName').innerText=catLabel;if(f.length===0){document.getElementById('listBox').innerHTML=`<div style="text-align:center;padding:20px;background:#161616;border-radius:12px">No results<br><button onclick="clearSearch()" style="background:#E8B44A;color:#111;padding:8px 14px;border-radius:8px;margin-top:8px">Show All</button></div>`;return;}document.getElementById('listBox').innerHTML=f.map(m=>`<div class="song-row ${selectedSong&&selectedSong.name===m.name?'selected':''} ${currentPlaying===m.name?'playing':''}" onclick="openSong('${m.name}')"><div><b>${m.emoji} ${m.name} ${currentPlaying===m.name?'🎵':''}</b><span>${m.cat} • ⏱ ${m.dur} ${currentPlaying===m.name?(isPaused?'• Paused':'• Playing'):''}</span></div><span class="arr">›</span></div>`).join('');}
+function openSong(name){
+// FIX 1: كتحيد السليكسيون القديم وكدير الجديد
+selectedSong=beats.find(b=>b.name===name);
+document.getElementById('songEmoji').innerText=selectedSong.emoji;document.getElementById('songName').innerText=selectedSong.name;document.getElementById('songMeta').innerText=selectedSong.cat+' • ⏱ '+selectedSong.dur;updateSongModalButtons();render();openModal('songModal');}
 function updateSongModalButtons(){if(!selectedSong)return;const isThis=currentPlaying===selectedSong.name;const btn=document.getElementById('songPlayBtn');if(btn)btn.innerText=isThis&&!isPaused?t('pause'):t('play');document.getElementById('songStopBox').style.display=isThis?'block':'none';}
 function updateNowPlayingUI(){const bar=document.getElementById('nowPlaying');if(!currentPlaying){bar.classList.remove('show');return;}bar.classList.add('show');document.getElementById('npName').innerText=currentPlaying;document.getElementById('npStatus').innerText=isPaused?t('paused'):t('playing');document.getElementById('npPauseBtn').innerText=isPaused?'▶ Resume':t('pause');updateSongModalButtons();}
 function showAd(seconds,cb){closeAllModals();openModal('adModal');let left=seconds;document.getElementById('adTimer').innerText=left;document.getElementById('adBar').style.width='0%';document.getElementById('adText').innerText=seconds===15?'Ad for Play - Your song will start after 15s...':'Ad for Download - Your download will start after 30s...';const btn=document.getElementById('adBtn');btn.disabled=true;btn.style.opacity=.4;btn.innerText=t('wait')+' '+left+'s';let iv=setInterval(()=>{left--;document.getElementById('adTimer').innerText=left;document.getElementById('adBar').style.width=((seconds-left)/seconds*100)+'%';btn.innerText=t('wait')+' '+left+'s';if(left<=0){clearInterval(iv);btn.disabled=false;btn.style.opacity=1;btn.innerText=seconds===15?'▶ Play Now':'⬇ Download Now';btn.onclick=()=>{closeModal('adModal');cb();};}},1000);}
-function requestPlay(){
-if(!selectedSong)return;
-const a=document.getElementById('audioPlayer');
-if(currentPlaying===selectedSong.name){
-togglePause();return;
-}
-showAd(15,()=>{
-a.src=selectedSong.audio;a.play();currentPlaying=selectedSong.name;isPaused=false;updateNowPlayingUI();render();openSong(selectedSong.name);
-});
-}
+function requestPlay(){if(!selectedSong)return;const a=document.getElementById('audioPlayer');if(currentPlaying===selectedSong.name){togglePause();return;}showAd(15,()=>{a.src=selectedSong.audio;a.play();currentPlaying=selectedSong.name;isPaused=false;updateNowPlayingUI();render();openSong(selectedSong.name);});}
 function togglePause(){const a=document.getElementById('audioPlayer');if(!currentPlaying)return;if(isPaused){a.play();isPaused=false;}else{a.pause();isPaused=true;}updateNowPlayingUI();render();}
 function stopAudio(){const a=document.getElementById('audioPlayer');a.pause();a.currentTime=0;currentPlaying=null;isPaused=false;updateNowPlayingUI();render();if(selectedSong)updateSongModalButtons();}
 function requestDownload(){if(!selectedSong)return;showAd(30,()=>{const a=document.createElement('a');a.href=selectedSong.audio;a.download=selectedSong.name+'.mp3';a.target='_blank';a.click();});}
