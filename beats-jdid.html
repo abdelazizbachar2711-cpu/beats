@@ -1,0 +1,72 @@
+
+<!-- MODALS -->
+<div class="modal" id="loginModal"><div class="box">
+<h3>Login</h3>
+<input id="loginEmail" placeholder="Email">
+<input id="loginPass" type="password" placeholder="Mot de passe">
+<button class="btn" onclick="doLogin()" style="width:100%">دخول</button>
+<button class="btn2" onclick="closeModal('loginModal')" style="width:100%;margin-top:8px">إلغاء</button>
+</div></div>
+
+<div class="modal" id="signupModal"><div class="box">
+<h3>Signup</h3>
+<input id="signupName" placeholder="الاسم">
+<input id="signupEmail" placeholder="Email">
+<input id="signupPass" type="password" placeholder="Mot de passe">
+<button class="btn" onclick="doSignup()" style="width:100%">إنشاء حساب</button>
+<button class="btn2" onclick="closeModal('signupModal')" style="width:100%;margin-top:8px">إلغاء</button>
+</div></div>
+
+<div class="modal" id="userModal"><div class="box">
+<h3>حسابي</h3>
+<p id="userInfo" style="color:#aaa"></p>
+<button class="btn2" onclick="openModal('changePassModal')" style="width:100%">تغيير mot de passe</button>
+<button class="btn2" onclick="logout()" style="width:100%;margin-top:8px">Logout</button>
+<button class="btn2" onclick="closeModal('userModal')" style="width:100%;margin-top:8px">إغلاق</button>
+</div></div>
+
+<div class="modal" id="changePassModal"><div class="box">
+<h3>تغيير mot de passe</h3>
+<input id="oldPass" type="password" placeholder="Mot de passe القديم">
+<input id="newPass" type="password" placeholder="Mot de passe الجديد">
+<button class="btn" onclick="doChangePass()" style="width:100%">تبديل</button>
+<button class="btn2" onclick="closeModal('changePassModal')" style="width:100%;margin-top:8px">إلغاء</button>
+</div></div>
+
+<div class="modal" id="adminLoginModal"><div class="box">
+<h3>Admin</h3>
+<input id="adminPass" type="password" placeholder="Mot de passe Admin">
+<button class="btn" onclick="checkAdmin()" style="width:100%">دخول Admin</button>
+<button class="btn2" onclick="closeModal('adminLoginModal')" style="width:100%;margin-top:8px">إلغاء</button>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="box">
+<h3>Admin Dashboard</h3>
+<p id="adminInfo" style="color:#aaa"></p>
+<div id="adminList"></div>
+<button class="btn2" onclick="closeModal('adminModal')" style="width:100%;margin-top:8px">إغلاق</button>
+</div></div>
+
+<div class="modal" id="termsModal"><div class="box">
+<h3>شروط الموقع</h3>
+<p style="color:#ccc;font-size:14px;line-height:1.7">1. اللي كيرفع أغنية هو اللي كيتحمل مسؤوليتها.<br>2. خاصك تقول هادي ديالي.<br>3. إلا كانت ماشي ديالك، ما ترفعهاش.<br>4. الموقع كيقدر يحيد أي أغنية مخالفة.</p>
+<button class="btn2" onclick="closeModal('termsModal')" style="width:100%">فهمت</button>
+</div></div>
+
+<script>
+let isLoggedIn=false, userName='', userEmail='';
+let ADMIN_EMAIL='abdelazizbachar2711@gmail.com';
+let beats=[
+{name:'Casablanca Night', artist:'Abdelaziz', src:''},
+{name:'Beat 2', artist:'Abdelaziz', src:''},
+{name:'Beat 3', artist:'Abdelaziz', src:''}
+];
+function getUsers(){ try{return JSON.parse(localStorage.getItem('beats_users')||'[]')}catch(e){return []} }
+function saveUsers(u){ localStorage.setItem('beats_users', JSON.stringify(u)) }
+function openModal(id){ document.getElementById(id).classList.add('open') }
+function closeModal(id){ document.getElementById(id).classList.remove('open') }
+function closeAllModals(){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open')) }
+function showSection(s){
+  document.getElementById('home').classList.toggle('hidden', s!=='home');
+  document.getElementById('uploadSection').classList.toggle('hidden', s!=='upload');
+}
