@@ -152,13 +152,18 @@ render();setLang(localStorage.getItem('beats_lang')||'en');
 </script>
   
 <style>
-  .modal, .popup, .sheet, .song-modal {
+
+  .modal.open, .modal.active, .modal.show,
+  .popup.open, .popup.active,
+  .sheet.open, .sheet.active {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     inset: 0 !important;
   }
-  .modal-content, .popup-content, .sheet-content, .song-modal-content {
+  .modal.open .modal-content, .modal.active .modal-content, .modal.show .modal-content,
+  .popup.open .popup-content, .popup.active .popup-content,
+  .sheet.open .sheet-content, .sheet.active .sheet-content {
     width: 92% !important;
     max-width: 520px !important;
     margin: auto !important;
@@ -170,6 +175,7 @@ render();setLang(localStorage.getItem('beats_lang')||'en');
     max-height: 85vh !important;
   }
 </style>
+  
 
 </body>
 </html>
