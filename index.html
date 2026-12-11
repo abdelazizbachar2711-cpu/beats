@@ -150,5 +150,26 @@ function closeModal(id){document.getElementById(id).classList.remove('open');}
 document.getElementById('audioPlayer').addEventListener('ended',()=>{stopAudio();});
 render();setLang(localStorage.getItem('beats_lang')||'en');
 </script>
+  
+<style>
+  .modal, .popup, .sheet, .song-modal {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    inset: 0 !important;
+  }
+  .modal-content, .popup-content, .sheet-content, .song-modal-content {
+    width: 92% !important;
+    max-width: 520px !important;
+    margin: auto !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    bottom: auto !important;
+    border-radius: 20px !important;
+    max-height: 85vh !important;
+  }
+</style>
+
 </body>
 </html>
