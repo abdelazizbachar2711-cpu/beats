@@ -150,9 +150,7 @@ function closeModal(id){document.getElementById(id).classList.remove('open');}
 document.getElementById('audioPlayer').addEventListener('ended',()=>{stopAudio();});
 render();setLang(localStorage.getItem('beats_lang')||'en');
 </script>
-  
 <style>
-
   .modal.open, .modal.active, .modal.show,
   .popup.open, .popup.active,
   .sheet.open, .sheet.active {
@@ -178,7 +176,7 @@ render();setLang(localStorage.getItem('beats_lang')||'en');
  
 <div id="contactModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;align-items:center;justify-content:center">
 <div style="background:#1a1a1a;width:90%;max-width:320px;padding:20px;border-radius:16px;text-align:center;position:relative">
-<button onclick="closeModal('contactModal')" style="position:absolute;top:10px;right:12px;background:#333;color:#fff;border:0;width:28px;height:28px;border-radius:50%;font-size:14px">✕</button>
+<button onclick="document.getElementById('contactModal').style.display='none'" style="position:absolute;top:10px;right:12px;background:#333;color:#fff;border:0;width:28px;height:28px;border-radius:50%;font-size:14px">✕</button>
 <h3 style="color:#fff;margin:0 0 10px 0">Contact Us</h3>
 <p style="color:#aaa;font-size:13px;margin:0 0 14px 0">abdelazizbachar2711@gmail.com</p>
 <button onclick="window.location.href='mailto:abdelazizbachar2711@gmail.com'" style="background:#FF8C00;color:#fff;border:0;padding:10px 16px;border-radius:12px;font-weight:800;width:100%">Open Email</button>
@@ -231,7 +229,7 @@ window.doUpload = doUploadSupabase;
 </script>
 <div style="background:#111;padding:10px 16px 10px;text-align:center;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center">
 <button onclick="openModal('uploadModal')" style="background:#FF8C00;color:#fff;border:0;padding:8px 16px;border-radius:12px;font-size:13px;font-weight:800;width:140px">↑ Upload Now</button>
-<button onclick="openModal('contactModal')" style="background:#222;color:#fff;border:1px solid #333;padding:7px 14px;border-radius:12px;font-size:12px;font-weight:700;width:140px">✉️ Contact</button>
+<button onclick="document.getElementById('contactModal').style.display='flex'" style="background:#222;color:#fff;border:1px solid #333;padding:7px 14px;border-radius:12px;font-size:12px;font-weight:700;width:140px">✉️ Contact</button>
 </div>
 <p style="color:#666;font-size:11px;text-align:center;background:#111;margin:0;padding:0 0 10px 0">© 2026 BEATS • All rights reserved</p>
 </html>
