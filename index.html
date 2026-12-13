@@ -173,15 +173,13 @@ render();setLang(localStorage.getItem('beats_lang')||'en');
     max-height: 85vh !important;
   }
 </style>
- 
-<div id="contactModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;align-items:center;justify-content:center">
-<div style="background:#1a1a1a;width:90%;max-width:320px;padding:20px;border-radius:16px;text-align:center;position:relative">
+<div id="contactModal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;align-items:center;justify-content:center">
+<div onclick="event.stopPropagation()" style="background:#1a1a1a;width:90%;max-width:320px;padding:20px;border-radius:16px;text-align:center;position:relative">
 <button onclick="document.getElementById('contactModal').style.display='none'" style="position:absolute;top:10px;right:12px;background:#333;color:#fff;border:0;width:28px;height:28px;border-radius:50%;font-size:14px">✕</button>
-<h3 style="color:#fff;margin:0 0 10px 0">Contact Us</h3>
-<p style="color:#aaa;font-size:13px;margin:0 0 14px 0">abdelazizbachar2711@gmail.com</p>
+<h3 style="color:#fff;margin:0 0 14px 0">Contact Us</h3>
 <button onclick="window.location.href='mailto:abdelazizbachar2711@gmail.com'" style="background:#FF8C00;color:#fff;border:0;padding:10px 16px;border-radius:12px;font-weight:800;width:100%">Open Email</button>
 </div>
-</div> 
+</div>
 </body>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
