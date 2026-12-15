@@ -199,8 +199,19 @@ document.getElementById('closeInstall')?.addEventListener('click', () => {
   document.getElementById('installBanner').style.display = 'none';
   sessionStorage.setItem('installClosed', '1');
 });
-document.getElementById('installBtn')?.addEventListener('click', () => {
-  alert('To install: Open browser menu > Add to Home Screen');
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+document.getElementById('installBtn')?.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    alert('To install: Open browser menu > Add to Home Screen');
+  }
 });
 </script> 
 </body>
