@@ -240,7 +240,7 @@ async function doUploadSupabase(){
   const price = priceInput ? priceInput.value : 0;
   const fileInput = document.querySelector('#uploadModal input[type="file"]');
   const file = fileInput ? fileInput.files[0] : null;
-  if(!title){ alert('كتب اسم الأغنية'); return; }
+  if(!title){ alert('Enter song name'); return; }
   if(!file){ alert('ختار ملف الصوت'); return; }
   alert('جاري الرفع لـ Supabase... تسنى');
   const fileName = Date.now()+'_'+file.name.replace(/\s/g,'_');
