@@ -242,7 +242,7 @@ async function doUploadSupabase(){
   const file = fileInput ? fileInput.files[0] : null;
   if(!title){ alert('Enter song name'); return; }
   if(!file){ alert('Choose audio file'); return; }
-  alert('جاري الرفع لـ Supabase... تسنى');
+ alert('Uploading to Supabase... Please wait');
   const fileName = Date.now()+'_'+file.name.replace(/\s/g,'_');
   const {error: upErr} = await sb.storage.from('tracks').upload(fileName, file);
   if(upErr){ alert('خطأ في الرفع: '+upErr.message); return; }
