@@ -69,7 +69,7 @@ input,select{width:100%;padding:11px;background:#222;border:1px solid #333;color
 .ad-box .timer{font-size:32px;font-weight:900;color:#E8B44A}
 .ad-progress{height:6px;background:#333;border-radius:6px;overflow:hidden;margin:10px 0}
 .ad-progress div{height:100%;background:#E8B44A;width:0%;transition:.5s}
-.ad-orb{width:120px;height:120px;margin:10px auto;background:linear-gradient(45deg,#8b5cf6,#3b82f6,#f97316,#e8b44a);background-size:300% 300%;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:orbSpin 2s linear infinite,orbColor 4s ease infinite;box-shadow:0 0 40px #8b5cf6}
+.ad-orb-wrap{position:relative;width:120px;height:120px;margin:0 auto}.ad-orb{width:120px;height:120px;margin:10px auto;background:linear-gradient(45deg,#8b5cf6,#3b82f6,#f97316,#e8b44a);background-size:300% 300%;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:orbSpin 2s linear infinite,orbColor 4s ease infinite;box-shadow:0 0 40px #8b5cf6}
 @keyframes orbSpin{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
 @keyframes orbColor{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes orbMove{0%,100%{transform:scale(1);border-radius:50%}50%{transform:scale(1.15);border-radius:40% 60% 55% 45%}}
