@@ -230,7 +230,7 @@ async function loadSupabaseBeats(){
   if(!data) return;
   data.forEach(t=>{
     if(!beats.find(b=>b.name===t.title)){
-      beats.unshift({name: t.title || 'Beat', cat:'Supabase', emoji:'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url });
+      beats.unshift({id:t.id,name: t.title || 'Beat', cat:'Supabase', emoji:'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url });
     }
   });
   try{ render(); }catch(e){}
