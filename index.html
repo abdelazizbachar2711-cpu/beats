@@ -254,13 +254,14 @@ async function doUploadSupabase(){
 const fileName = Date.now()+'_'+file.name.replace(/\s+/g,'_');closeModal('uploadModal');
 const prog = document.createElement('div');
 prog.style.cssText = 'position:fixed;bottom:90px;left:12px;right:12px;background:rgba(20,20,20,.95);z-index:9999;color:#fff;font-size:15px;padding:12px;border-radius:12px;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.5)';
-prog.innerHTML = '<style>@keyframes hop{0%{left:0;transform:translateY(0)}25%{transform:translateY(-14px)}50%{left:calc(100% - 64px);transform:translateY(0)}75%{transform:translateY(-14px)}100%{left:0;transform:translateY(0)}}</style><div>Uploading your song... <span id="upTime">0s</span></div><div style="position:relative;height:38px;border-bottom:3px dashed #1db954;margin-top:4px"><span style="position:absolute;left:0;font-size:26px;animation:hop 2.4s ease-in-out infinite">🐰</span><span style="position:absolute;right:0;font-size:24px">🥕</span></div><div style="font-size:12px;opacity:.8;margin-top:6px">'+(file.size/1048576).toFixed(1)+' MB - Keep browsing, just do not close the page</div>';
+prog.innerHTML = '<style>@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}</style><div id="upMsg">Uploading your song... <span id="upTime">0s</span></div><div style="position:relative;height:38px;border-bottom:3px dashed #1db954;margin-top:4px"><span id="upRabbit" style="position:absolute;left:0;font-size:26px;animation:bounce .45s ease-in-out infinite;transition:left 1s linear">🐰</span><span style="position:absolute;right:0;font-size:24px">🥕</span></div><div style="font-size:12px;opacity:.8;margin-top:6px">Song size: '+(file.size/1048576).toFixed(1)+' MB - Keep browsing, just do not close the page</div>';
 document.body.appendChild(prog);
 const upT0 = Date.now();
 const upIv = setInterval(()=>{
-  if(!prog.isConnected){ clearInterval(upIv); return; }  prog.querySelector('#upTime').textContent = Math.round((Date.now()-upT0)/1000)+'s';
-},1000); 
-const upErr = await new Promise(resolve=>{
+  if(!prog.isConnected){ clearInterval(upIv); return; }
+  const s = (Date.now()-upT0)/1000; prog.querySelector('#upTime').textContent = Math.round(s)+'s';
+prog.querySelector('#upRabbit').style.left = (82*(1-Math.exp(-s/35)))+'%';
+},1000);
   const xhr = new XMLHttpRequest();
   xhr.open('POST', SUPABASE_URL+'/storage/v1/object/tracks/'+encodeURIComponent(fileName));
   xhr.setRequestHeader('apikey', SUPABASE_KEY);
