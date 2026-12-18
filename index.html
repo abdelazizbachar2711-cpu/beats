@@ -264,7 +264,7 @@ const upErr = await new Promise(resolve=>{
   xhr.setRequestHeader('Content-Type', file.type || 'audio/mpeg');
 xhr.upload.onprogress = e=>{
   const total = e.total || file.size;
-  const p = Math.min(100, Math.round(e.loaded/total*100)); prog.querySelector('#upPct').textContent = p+'% ('+(e.loaded/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB)'; prog.querySelector('#upBar').style.width = p+'%';
+  const p = Math.min(100, Math.round(e.loaded/total*100)); prog.querySelector('#upPct').textContent = p+'% ('+(e.loaded/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB)'; prog.querySelector('#upBar').style.width = p+'%'; prog.querySelector('#upPct').textContent = p+'% ('+(e.loaded/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB)'; prog.querySelector('#upBar').style.width = p+'%';
   };
   xhr.onload = ()=> resolve(xhr.status<300 ? null : {message: xhr.responseText});
   xhr.onerror = ()=> resolve({message:'Network error'});
