@@ -251,10 +251,31 @@ async function doUploadSupabase(){
   const file = fileInput ? fileInput.files[0] : null;
   if(!title){ alert('Enter song name'); return; }
   if(!file){ alert('Choose audio file'); return; }
- alert('Uploading to Supabase... Please wait');
-  const fileName = Date.now()+'_'+file.name.replace(/\s/g,'_');
-  const {error: upErr} = await sb.storage.from('tracks').upload(fileName, file);
-  if(upErr){ alert('Upload error:'+upErr.message); return; }
+const fileName = Date.now()+'_'+file.name.replace(/\s+/g,'_');
+const prog = document.createElement('div');
+prog.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:22px;gap:16px';
+prog.innerHTML = '<div>Uploading... <span id="upPct">0%</span></div><div style="width:80%;height:10px;background:#333;border-radius:5px"><div id="upBar" style="width:0%;height:100%;background:#1db954;border-radius:5px"></div></div>';
+document.body.appendChild(prog);
+const upErr = await new Promise(resolve=>{
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', SUPABASE_URL+'/storage/v1/object/tracks/'+encodeURIComponent(fileName));
+  xhr.setRequestHeader('apikey', SUPABASE_KEY);
+  xhr.setRequestHeader('Authorization', 'Bearer '+SUPABASE_KEY);
+  xhr.setRequestHeader('Content-Type', file.type || 'audio/mpeg');
+  xhr.upload.onprogress = e=>{
+    if(e.lengthComputable){
+      const p = Math.round(e.loaded/e.total*100);
+      document.getElementById('upPct').textContent = p+'%';
+      document.getElementById('upBar').style.width = p+'%';
+    }
+  };
+  xhr.onload = ()=> resolve(xhr.status<300 ? null : {message: xhr.responseText});
+  xhr.onerror = ()=> resolve({message:'Network error'});
+  xhr.send(file);
+});
+prog.remove();
+if(upErr){ alert('Upload error: '+upErr.message); return; }
+ 
   const audio_url = sb.storage.from('tracks').getPublicUrl(fileName).data.publicUrl;
   const {error: insErr} = await sb.from('tracks_new').insert([{title: title, artist: userName || 'Abdelaziz', price: parseFloat(price)||0, audio_url: audio_url, uploader: userName || 'Abdelaziz'}]);
   if(insErr){ alert('Save error:'+insErr.message); return; }
