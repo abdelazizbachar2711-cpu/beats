@@ -161,7 +161,7 @@ function doUpload(){const p=document.getElementById('uploadPrice').value||'5';al
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 document.getElementById('audioPlayer').addEventListener('ended',()=>{stopAudio();});
-;(()=>{const a=document.getElementById('audioPlayer'),s=document.getElementById('npSeek'),t=document.getElementById('npTime');const f=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';a.addEventListener('timeupdate',()=>{if(a.duration)s.value=a.currentTime/a.duration*100;t.innerText=f(a.currentTime)+' / '+f(a.duration)});s.addEventListener('input',()=>{if(a.duration)a.currentTime=s.value/100*a.duration})})();
+;(()=>{const a=document.getElementById('audioPlayer'),s=document.getElementById('npSeek'),t=document.getElementById('npTime');const f=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';a.addEventListener('timeupdate',()=>{if(a.duration)s.value=a.currentTime/a.duration*100;t.innerText=f(a.currentTime)+' / '+f(a.duration)});s.addEventListener('change',()=>{if(a.duration)a.currentTime=s.value/100*a.duration})})();
 render();setLang(localStorage.getItem('beats_lang')||'en');
 </script>
 <style>
