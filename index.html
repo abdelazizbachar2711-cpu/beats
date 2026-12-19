@@ -240,6 +240,11 @@ if(error){alert(error.message);return;}
 const i=beats.findIndex(b=>b.id==id);
 if(i>-1)beats.splice(i,1);
 loadAdminSongs();
+}async function seedExamples(){
+const rows=beats.filter(b=>!b.id).map(b=>({title:b.name,artist:'Abdelaziz',price:b.price||0,audio_url:b.audio,uploader:'Abdelaziz'}));
+const {error}=await sb.from('tracks_new').insert(rows);
+alert(error?error.message:'Seeded '+rows.length);
+loadAdminSongs();
 }
 // 1. جيب الاغاني من Supabase وزيدهم على القدام
 async function loadSupabaseBeats(){
