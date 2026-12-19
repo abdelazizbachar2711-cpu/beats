@@ -262,7 +262,7 @@ const upIv = setInterval(()=>{
   if(!prog.isConnected){ clearInterval(upIv); return; }
   const s = (Date.now()-upT0)/1000; prog.querySelector('#upTime').textContent = Math.round(s)+'s';
 prog.querySelector('#upRabbit').style.left = (82*(1-Math.exp(-s/35)))+'%';
-},1000);
+},1000);const upErr = await new Promise(resolve=>{
   const xhr = new XMLHttpRequest();
   xhr.open('POST', SUPABASE_URL+'/storage/v1/object/tracks/'+encodeURIComponent(fileName));
   xhr.setRequestHeader('apikey', SUPABASE_KEY);
