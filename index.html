@@ -228,6 +228,8 @@ src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 const SUPABASE_URL = "https://hehgknxpdfnthkqlznog.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5XhGZCyE8QVpWysQLhaL0g_WqvFf2YN";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const CATS=['Afro','Oriental','Pop','Hip Hop','Dance','Chill','Nature','Cinematic','Background'];
+async function setCat(id,cat){const {error}=await sb.from('tracks_new').update({category:cat}).eq('id',id);if(error)alert(error.message);}
 async function loadAdminSongs(){
 const {data,error}=await sb.from('tracks_new').select('*').order('created_at',{ascending:false});
 const box=document.getElementById('adminSongs');
