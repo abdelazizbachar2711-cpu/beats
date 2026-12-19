@@ -234,7 +234,7 @@ async function loadAdminSongs(){
 const {data,error}=await sb.from('tracks_new').select('*').order('created_at',{ascending:false});
 const box=document.getElementById('adminSongs');
 if(error){box.innerHTML='Error: '+error.message;return;}
-box.innerHTML=data.map(t=>`<div class="row"><span>${t.title||'Beat'}</span><button onclick="deleteSong('${t.id}')" style="background:#FF5252;color:#fff;border:0;padding:6px 10px;border-radius:8px">Delete</button></div>`).join('')||'No songs';
+box.innerHTML=data.map(t=>`<div class="row"><span>${t.title||'Beat'}</span><select onchange="setCat('${t.id}',this.value)">${CATS.map(c=>`<option ${c===t.category?'selected':''}>${c}</option>`).join('')}</select><button onclick="deleteSong('${t.id}')" style="background:#FF5252;color:#fff;border:0;padding:6px 10px;border-radius:8px">Delete</button></div>`).join('')||'No songs';
 }
 async function deleteSong(id){
 if(!confirm('Delete this song?'))return;
