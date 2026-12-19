@@ -259,7 +259,7 @@ prog.innerHTML = '<style>@keyframes bounce{0%,100%{transform:translateY(0)}50%{t
 document.body.appendChild(prog);
 const upT0 = Date.now();
 const upIv = setInterval(()=>{
-  if(!prog.isConnected){ clearInterval(upIv); return; }
+if(!prog.isConnected || !prog.querySelector('#upTime')){clearInterval(upIv); return; }
   const s = (Date.now()-upT0)/1000; prog.querySelector('#upTime').textContent = Math.round(s)+'s';
 prog.querySelector('#upRabbit').style.left = (82*(1-Math.exp(-s/35)))+'%';
 },1000);const upErr = await new Promise(resolve=>{
