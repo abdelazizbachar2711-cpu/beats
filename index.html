@@ -227,21 +227,33 @@ src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 const SUPABASE_URL = "https://hehgknxpdfnthkqlznog.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5XhGZCyE8QVpWysQLhaL0g_WqvFf2YN";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+async function loadAdminSongs(){
+const {data,error}=await sb.from('tracks_new').select('*').order('created_at',{ascending:false});
+const box=document.getElementById('adminSongs');
+if(error){box.innerHTML='Error: '+error.message;return;}
+box.innerHTML=data.map(t=>`<div class="row"><span>${t.title||'Beat'}</span><button onclick="deleteSong('${t.id}')" style="background:#FF5252;color:#fff;border:0;padding:6px 10px;border-radius:8px">Delete</button></div>`).join('')||'No songs';
+}
+async function deleteSong(id){
+if(!confirm('Delete this song?'))return;
+const {error}=await sb.from('tracks_new').delete().eq('id',id);
+if(error){alert(error.message);return;}
+const i=beats.findIndex(b=>b.id==id);
+if(i>-1)beats.splice(i,1);
+loadAdminSongs();
+}
 // 1. جيب الاغاني من Supabase وزيدهم على القدام
 async function loadSupabaseBeats(){
   const {data, error} = await sb.from('tracks_new').select('*').order('created_at',{ascending:false});
   if(error){ console.log('Supabase error', error); return; }
   if(!data) return;
   data.forEach(t=>{
-    if(!beats.find(b=>b.name===t.title)){
+   if(!beats.find(b=>b.name===t.title)){
       beats.unshift({id:t.id,name: t.title || 'Beat', cat:'Supabase', emoji:'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url });
     }
   });
   try{ render(); }catch(e){}
 }
 loadSupabaseBeats();
-
 // 2. بدل Upload باش يطلع ل Supabase
 async function doUploadSupabase(){
   const inputs = document.querySelectorAll('#uploadModal input');
