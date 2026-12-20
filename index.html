@@ -244,6 +244,7 @@ document.getElementById('pendingList').innerHTML=pend.map(t=>`<div class="row"><
 window.approveTrack=async id=>{await sb.from('tracks_new').update({status:'approved'}).eq('id',id);loadAdminSongs();};
 box.innerHTML=data.map(t=>`<div class="row"><span>${t.title||'Beat'}</span><select onchange="setCat('${t.id}',this.value)">${CATS.map(c=>`<option ${c===t.category?'selected':''}>${c}</option>`).join('')}</select><button onclick="renameSong('${t.id}',this)" style="background:#222;color:#fff;border:0;padding:6px 10px;border-radius:8px">✏️</button><button onclick="deleteSong('${t.id}')" style="background:#FF5252;color:#fff;border:0;padding:6px 10px;border-radius:8px">Delete</button></div>`).join('')||'No songs';
 }
+async function renameSong(id,el){let o=el.closest('.row').querySelector('span').textContent;let n=prompt('New title:',o);if(!n||!n.trim()||n.trim()==o)return;const{error}=await sb.from('tracks_new').update({title:n.trim()}).eq('id',id);if(error)alert(error.message);else loadAdminSongs();}
 async function deleteSong(id){
 if(!confirm('Delete this song?'))return;
 const {error}=await sb.from('tracks_new').delete().eq('id',id);
