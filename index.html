@@ -160,7 +160,7 @@ async function doSignup(){const n=document.getElementById('signupName').value.tr
 function checkAdmin(){if(document.getElementById('adminPass').value==='Abdelaziz@2026'){closeModal('adminLoginModal');openModal('adminModal');loadAdminSongs();}else alert('Wrong! please try again');}
 function goUpload(){if(!isLoggedIn){alert('Please login first!');closeModal('termsModal');openModal('loginModal');return;}if(!document.getElementById('agreeCheck').checked){alert('Agree first!');return;}closeModal('termsModal');openModal('uploadModal');}
 function doUpload(){const p=document.getElementById('uploadPrice').value||'5';alert('Uploaded FREE! Sent to Admin.\nPrice: '+p+'$ - You get 70% = '+(p*0.7).toFixed(2)+'$');closeModal('uploadModal');}
-function openModal(id){document.getElementById(id).classList.add('open');}
+function openModal(id){document.getElementById(id).classList.add('open');if(id=='adminModal')setTimeout(()=>loadAdminSongs(),500);}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 document.getElementById('audioPlayer').addEventListener('ended',()=>{stopAudio();});
 ;(()=>{const a=document.getElementById('audioPlayer'),s=document.getElementById('npSeek'),t=document.getElementById('npTime');const f=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';a.addEventListener('timeupdate',()=>{if(a.duration&&!s.dataset.d)s.value=a.currentTime/a.duration*100;t.innerText=f(a.currentTime)+' / '+f(a.duration)});s.addEventListener('pointerdown',()=>s.dataset.d=1);s.addEventListener('change',()=>{delete s.dataset.d;if(a.duration)a.currentTime=s.value/100*a.duration})})();
