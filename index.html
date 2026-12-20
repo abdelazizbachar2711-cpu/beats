@@ -239,7 +239,9 @@ document.getElementById('statUsers').innerText=u.count||0;
 const p=await sb.from('tracks_new').select('*',{count:'exact',head:true}).eq('status','pending');
 document.getElementById('statPending').innerText=p.count||0;
 const r=await sb.from('creator_earnings').select('earnings_usd');
-document.getElementById('statRevenue').innerText='$'+((r.data||[]).reduce((s,x)=>s+(+x.earnings_usd||0),0).toFixed(2));
+document.getElementById('statRevenue').innerText='$'+((r.data||[]).reduce((s,x)=>s+(+x.earnings_usd||0),0).toFixed(2));const pend=data.filter(t=>t.status==='pending');
+document.getElementById('pendingList').innerHTML=pend.map(t=>`<div class="row"><span>${t.title||'Beat'}</span><button onclick="approveTrack('${t.id}')" style="background:#4CAF50;color:#fff;border:0;padding:6px 10px;border-radius:8px">Approve</button></div>`).join('')||'<p style="color:#999">No pending tracks</p>';
+window.approveTrack=async id=>{await sb.from('tracks_new').update({status:'approved'}).eq('id',id);loadAdminSongs();};
 box.innerHTML=data.map(t=>`<div class="row"><span>${t.title||'Beat'}</span><select onchange="setCat('${t.id}',this.value)">${CATS.map(c=>`<option ${c===t.category?'selected':''}>${c}</option>`).join('')}</select><button onclick="deleteSong('${t.id}')" style="background:#FF5252;color:#fff;border:0;padding:6px 10px;border-radius:8px">Delete</button></div>`).join('')||'No songs';
 }
 async function deleteSong(id){
