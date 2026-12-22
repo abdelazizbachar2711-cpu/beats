@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c3aed">  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BEATS</title>
@@ -67,6 +69,11 @@ input,select{width:100%;padding:11px;background:#222;border:1px solid #333;color
 .ad-box .timer{font-size:32px;font-weight:900;color:#E8B44A}
 .ad-progress{height:6px;background:#333;border-radius:6px;overflow:hidden;margin:10px 0}
 .ad-progress div{height:100%;background:#E8B44A;width:0%;transition:.5s}
+.ad-orb-wrap{position:relative;width:120px;height:120px;margin:0 auto}.ad-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:#fff;text-shadow:0 2px 8px #000}.ad-orb{width:120px;height:120px;margin:10px auto;background:linear-gradient(45deg,#8b5cf6,#3b82f6,#f97316,#e8b44a);background-size:300% 300%;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:orbSpin 2s linear infinite,orbColor 4s ease infinite;box-shadow:0 0 40px #8b5cf6}
+@keyframes orbSpin{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes orbColor{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes orbMove{0%,100%{transform:scale(1);border-radius:50%}50%{transform:scale(1.15);border-radius:40% 60% 55% 45%}}
+@keyframes orbColor{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .lang-row{display:flex;gap:8px}
 .lang-row button{flex:1;background:#222;color:#fff;padding:10px;border-radius:10px;font-weight:700}
 .lang-row button.active{background:#E8B44A;color:#111}
@@ -76,27 +83,33 @@ input,select{width:100%;padding:11px;background:#222;border:1px solid #333;color
 <body>
 <div class="top"><h1>🎵 BEATS</h1><button class="dots-btn" onclick="openMenu()">⋮</button></div>
 <div class="sub" data-i18n="subtitle">Royalty-free music & sounds</div>
-<div class="search-box" id="searchBox"><span style="font-size:18px">🔍</span><input id="searchInput" oninput="onSearch()" placeholder="Search : name / song / category"><span onclick="clearSearch()" style="color:#777;cursor:pointer;font-size:12px">✕</span></div>
+<div class="search-box" id="searchBox"><span style="font-size:18px">🔍</span><input type="search" autocomplete="off" id="searchInput" oninput="onSearch()" placeholder="Search : name / song / category"><span onclick="clearSearch()" style="color:#777;cursor:pointer;font-size:12px">✕</span></div>
 <div class="cat-single" id="catSingle">Category: <b id="catName">All</b></div>
 <div class="list" id="listBox"></div>
 <div class="footer" id="publicFooter"><span data-i18n="notMember">Free with ads - VIP 2$ / month = No Ads</span><button onclick="openModal('priceModal')" data-i18n="goVip">Go VIP - No Ads</button><p style="font-size:11px;color:#777;margin-top:6px" data-i18n="max5">All tracks MAX 5 min • Artist earns 70%</p></div>
-<div class="now-playing" id="nowPlaying"><div class="np-info"><b id="npName">Song</b><span id="npStatus">▶ Playing...</span></div><button class="np-replay" onclick="replaySong()" title="Replay">↺</button><button class="np-pause" id="npPauseBtn" onclick="togglePause()">⏸ Pause</button><button class="np-stop" onclick="stopAudio()">⏹ Stop</button></div>
+<div class="now-playing" id="nowPlaying" style="flex-wrap:wrap"><div class="np-info"><b id="npName">Song</b><span id="npStatus">▶ Playing...</span></div><button class="np-replay" onclick="replaySong()" title="Replay">↺</button><button class="np-pause" id="npPauseBtn" onclick="togglePause()">⏸ Pause</button><button class="np-stop" onclick="stopAudio()">⏹ Stop</button><div style="display:flex;align-items:center;gap:8px;width:100%;flex:0 0 100%;margin-top:8px "><span id="npTime">0:00 / 0:00</span><input id="npSeek" type="range" min="0" max="100" value="0" style="flex:1;height:32px"></div>
+ </div>
 <audio id="audioPlayer"></audio>
 <div class="modal" id="menuModal" onclick="if(event.target===this) closeModal('menuModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('menuModal')">✕</button><h2 data-i18n="menu">Menu</h2><div id="menuContent"></div><button class="close" onclick="closeModal('menuModal')" data-i18n="close">Close</button></div></div>
 <div class="modal" id="songModal" onclick="if(event.target===this) closeModal('songModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('songModal')">✕</button><div class="song-mini"><div class="emoji" id="songEmoji">🌙</div><b id="songName">Song</b><span id="songMeta">Trap • 3:12</span><div class="mini-btns"><button id="songPlayBtn" style="background:#E8B44A;color:#111" onclick="requestPlay()" data-i18n="play">▶ Play</button><button style="background:#222;color:#fff" onclick="requestDownload()" data-i18n="download">⬇ Download</button></div><div id="songStopBox" style="display:none;margin-top:8px"><button onclick="replaySong()" style="width:100%;background:#222;color:#fff;padding:10px;border-radius:10px;font-weight:800;margin-bottom:6px" data-i18n="replay">↺ Replay from Start</button><button onclick="stopAudio()" style="width:100%;background:#333;color:#fff;padding:10px;border-radius:10px;font-weight:800" data-i18n="stop">⏹ Stop Music</button></div><p style="font-size:11px;color:#999;margin-top:8px" id="adNoteText" data-i18n="adNote">Free: Ad 3s → 6s → 10s → 15s • VIP: No Ads</p></div></div></div>
-<div class="modal" id="adModal"><div class="modal-box"><h2>📺 <span data-i18n="ad">Advertisement</span></h2><div class="ad-box"><div style="font-size:30px">📢</div><p id="adText" style="font-size:13px;color:#ccc;margin:6px 0">Your song will start after the ad...</p><div class="timer" id="adTimer">3</div><div class="ad-progress"><div id="adBar"></div></div><p style="font-size:11px;color:#999" data-i18n="adWait">Please wait...</p></div><button class="close" id="adBtn" style="opacity:.4" disabled data-i18n="wait">Wait...</button></div></div>
+<div class="modal" id="adModal"><div class="modal-box"><h2>📺 <span data-i18n="ad">Advertisement</span></h2><div class="ad-box"><div class="ad-orb-wrap"><div class="ad-orb"></div><div class="timer ad-num" id="adTimer">3</div></div><div style="font-size:30px">📢</div><p id="adText" style="font-size:13px;color:#ccc;margin:6px 0">Your song will start after the ad...</p><div class="ad-progress"><div id="adBar"></div></div><p style="font-size:11px;color:#999" data-i18n="adWait">Please wait...</p></div><button class="close" id="adBtn" style="opacity:.4" disabled data-i18n="wait">Wait...</button></div></div>
 <div class="modal" id="langModal" onclick="if(event.target===this) closeModal('langModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('langModal')">✕</button><h2 data-i18n="language">Language</h2><div class="lang-row"><button id="l-en" onclick="setLang('en')">English</button><button id="l-ar" onclick="setLang('ar')">العربية</button><button id="l-fr" onclick="setLang('fr')">Français</button></div></div></div>
 <div class="modal" id="userModal" onclick="if(event.target===this) closeModal('userModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('userModal')">✕</button><h2 data-i18n="myAccount">My Account</h2><div style="background:#222;padding:12px;border-radius:12px"><b id="userName">Abdelaziz Bachar</b><span id="vipLabel"></span><br><span style="color:#999;font-size:12px" id="userEmail">abdelazizbachar2711@gmail.com</span></div><div class="stat-grid"><div class="stat"><b style="color:#E8B44A" id="userPlan">FREE</b><span data-i18n="plan">Plan</span></div><div class="stat"><b style="color:#4CAF50">$0.00</b><span data-i18n="earnings">Earnings</span></div><div class="stat"><b>0</b><span data-i18n="uploads">Uploads</span></div><div class="stat"><b>0</b><span data-i18n="downloads">Downloads</span></div></div><h3 style="font-size:14px" data-i18n="payment">Payment / Payout</h3><div class="row"><span>PayPal / Bank</span><span>Connected ✓</span></div><div class="row"><span data-i18n="artistShare">Artist gets</span><span>70% - Direct $</span></div><button class="close" onclick="openModal('priceModal')" data-i18n="goVip">Go VIP - No Ads - 2$ / Month</button><button class="close" onclick="alert('Withdraw request sent!')" data-i18n="withdraw">Withdraw My Money</button><button class="close" style="background:#222;color:#fff" onclick="closeModal('userModal')" data-i18n="close">Close</button></div></div>
-<div class="modal" id="adminLoginModal" onclick="if(event.target===this) closeModal('adminLoginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminLoginModal')">✕</button><h2>🔒 Admin</h2><p style="color:#999;font-size:12px"></p><input type="password" id="adminPass" placeholder="Password"><button class="close" onclick="checkAdmin()" data-i18n="enterAdmin">Enter Admin</button></div></div>
-<div class="modal" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminModal')">✕</button><h2 data-i18n="adminTitle">Admin Dashboard</h2><div class="stat-grid"><div class="stat"><b>0</b><span data-i18n="users">Users</span></div><div class="stat"><b>0</b><span data-i18n="beats">Beats</span></div><div class="stat"><b style="color:#4CAF50">$0</b><span data-i18n="revenue">Revenue</span></div><div class="stat"><b style="color:#FF9800">0</b><span data-i18n="pending">Pending</span></div></div><h3 style="font-size:14px" data-i18n="pendingReview">Pending - Need Review</h3><p style="color:#999">No pending tracks</p><h3 style="font-size:14px" data-i18n="legality">Legality</h3><div class="row"><span data-i18n="copyrightReports">Copyright Reports</span><span style="color:#FF5252">0</span></div><button class="close" style="background:#222;color:#fff" onclick="closeModal('adminModal')" data-i18n="close">Close</button></div></div>
-<div class="modal" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('loginModal')">✕</button><h2 data-i18n="signin">Signin</h2><input id="loginEmail" placeholder="Email"><input type="password" placeholder="Password"><button class="close" onclick="doLogin()" data-i18n="loginBtn">Login</button></div></div>
-<div class="modal" id="signupModal" onclick="if(event.target===this) closeModal('signupModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('signupModal')">✕</button><h2 data-i18n="signup">Signup</h2><input id="signupName" placeholder="Full Name"><input id="signupEmail" placeholder="Email"><input type="password" placeholder="Password"><button class="close" onclick="doSignup()" data-i18n="signupBtn">Signup Free</button></div></div>
+<div class="modal" id="adminLoginModal" onclick="if(event.target===this) closeModal('adminLoginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminLoginModal')">✕</button><h2>🔒 Admin</h2><p style="color:#999;font-size:12px"></p><input type="password" autocomplete="new-password" id="adminPass" placeholder="Password"><button class="close" onclick="checkAdmin()" data-i18n="enterAdmin">Enter Admin</button></div></div>
+<div class="modal" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('adminModal')">✕</button><h2 data-i18n="adminTitle">Admin Dashboard</h2><div class="stat-grid"><div class="stat"><b id="statUsers" >0</b><span data-i18n="users">Users</span></div><div class="stat"><b id="statBeats">0</b><span data-i18n="beats">Beats</span></div><div class="stat"><b id="statRevenue" style="color:#4CAF50">$0</b><span data-i18n="revenue">Revenue</span></div><div class="stat"><b id="statPending" style="color:#FF9800">0</b><span data-i18n="pending">Pending</span></div></div> <style>.admin-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.admin-col{max-height:55vh;overflow-y:auto;min-width:0}.admin-cols{grid-template-columns:1fr}.admin-col{max-height:none;overflow:visible}.admin-cols .admin-col:first-child{order:2}.admin-cols .admin-col:last-child{order:1}</style><div class="admin-cols"><div class="admin-col" style="order:2"><h3 style="font-size:14px" data-i18n="pendingReview">Pending - Need Review</h3><div id="pendingList"><p style="color:#999">No pending tracks</p></div> </div><div class="admin-col" style="order:1"><h3 style="font-size:14px" data-i18n="legality">Legality</h3><div class="row"><span data-i18n="copyrightReports">Copyright Reports</span><span id="copyrightCount" style="color:#FF5252">0</span></div><h3 style="font-size:14px">All Songs</h3> <button class="close" onclick="loadAdminSongs()">Load songs</button><div id="adminSongs"><button class="close" onclick="loadAdminSongs()">Load songs</button> </div></div></div> 
+ <!--<button class="close"onclick="seedExamples()">Seed examples</button>--><button class="close" style="background:#222;color:#fff" onclick="closeModal('adminModal')" data-i18n="close">Close</button></div></div>
+ <div class="modal" id="loginModal"    onclick="if(event.target===this) closeModal('loginModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('loginModal')">✕</button><h2 data-i18n="signin">Signin</h2><input id="loginEmail" placeholder="Email"><input id="loginPassword" type="password"
+placeholder="Password"><button class="close" onclick="doLogin()" data-i18n="loginBtn">Login</button></div></div>
+<div class="modal" id="signupModal" onclick="if(event.target===this) closeModal('signupModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('signupModal')">✕</button><h2 data-i18n="signup">Signup</h2><input id="signupName" placeholder="Full Name"><input id="signupEmail" placeholder="Email"><input id="signupPassword" type="password" placeholder="Password"><button class="close" onclick="doSignup()" data-i18n="signupBtn">Signup Free</button></div></div>
 <div class="modal" id="priceModal" onclick="if(event.target===this) closeModal('priceModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('priceModal')">✕</button><h2 data-i18n="vip">VIP - No Ads</h2><div style="background:#2A2005;border:1px solid #E8B44A;padding:14px;border-radius:12px;text-align:center"><b style="font-size:18px">⭐ VIP Monthly</b><br><b style="font-size:26px;color:#E8B44A">2$ / Month</b><br><span style="font-size:12px;color:#ccc">No Ads • Unlimited Play • Download without Ads</span></div><div class="row" style="margin-top:8px"><span data-i18n="freePlan">FREE Plan</span><span>Ads 3-6-10-15s</span></div><div class="row"><span data-i18n="vipPlan">VIP Plan</span><span>No Ads</span></div><button class="close" onclick="becomeVip()" data-i18n="becomeVip">Become VIP - 2$ / Month</button><button class="close" style="background:#222;color:#fff" onclick="closeModal('priceModal')" data-i18n="close">Close</button></div></div>
 <div class="modal" id="termsModal" onclick="if(event.target===this) closeModal('termsModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('termsModal')">✕</button><h2 data-i18n="uploadCond">Upload Conditions</h2><div style="background:#2A2005;padding:12px;border-radius:10px;font-size:13px;line-height:1.6" data-i18n="termsText">1. Original Only<br>2. No Copyright<br>3. MAX 5 MIN - Min 15 sec<br>4. You earn 70% - Direct $</div><label style="display:flex;gap:8px;margin-top:10px;font-size:13px"><input type="checkbox" id="agreeCheck" style="width:18px"><span data-i18n="agree">I agree</span></label><button class="close" onclick="goUpload()" data-i18n="agreeUpload">I Agree & Upload</button></div></div>
-<div class="modal" id="uploadModal" onclick="if(event.target===this) closeModal('uploadModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('uploadModal')">✕</button><h2 data-i18n="upload">Upload Song</h2><input placeholder="Song name"><select><option>Full Song - Max 5 min</option><option>Background - Max 5 min</option></select><input id="uploadPrice" placeholder="Your Selling Price in $ - You get 70%"><input type="file" accept="audio/*"><p style="font-size:12px;color:#FF9800" data-i18n="max5warn">MAX 5 MIN - Longer = Rejected</p><button class="close" onclick="doUpload()" data-i18n="uploadBtn">Upload Free</button></div></div>
+<div class="modal" id="uploadModal" onclick="if(event.target===this) closeModal('uploadModal')"><div class="modal-box"><button class="close-x" onclick="closeModal('uploadModal')">✕</button><h2 data-i18n="upload">Upload Song</h2><input placeholder="Song name"><select><option>Full Song - Max 5 min</option><option>Background - Max 5 min</option></select><input id="uploadPrice" placeholder="Your Selling Price in $ - You get 70%"><select id="upCat"><option>Afro</option><option>Oriental</option><option>Pop</option><option>Hip Hop</option><option>Dance</option><option>Chill</option><option>Nature</option><option>Cinematic</option><option selected>Background</option></select><input type="file" accept="audio/*"><p style="font-size:12px;color:#FF9800" data-i18n="max5warn">MAX 5 MIN - Longer = Rejected</p><button class="close" onclick="Promise.resolve().then(()=>doUploadSupabase()).catch(e=>alert(e.message))"data-i18n="uploadBtn">Upload Free</button></div></div>
 <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+} 
 let isLoggedIn=false, isVip=false, userName='Abdelaziz Bachar', searchVal='', selectedSong=null, currentPlaying=null, isPaused=false;
-const beats=[
+const beats=[ ];/*
 {name:'Casablanca Night',cat:'Trap',emoji:'🌙',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',dur:'3:12'},
 {name:'Afro Summer',cat:'Afro',emoji:'☀️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',dur:'2:45'},
 {name:'My Heart',cat:'Romantic',emoji:'❤️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',dur:'4:10'},
@@ -111,7 +124,7 @@ const beats=[
 {name:'Rainy Day',cat:'Lo-Fi',emoji:'🌧️',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',dur:'2:50'},
 {name:'Golden Hour',cat:'Trap',emoji:'✨',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',dur:'3:22'},
 {name:'Forest Calm',cat:'Background',emoji:'🌲',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',dur:'1:00'}
-];
+];*/
 const dict={
 en:{subtitle:"Royalty-free music & sounds",notMember:"Free with ads - VIP 2$ / month = No Ads",goVip:"Go VIP - No Ads",max5:"All tracks MAX 5 min • Artist earns 70%",menu:"Menu",close:"Close",play:"▶ Play",pause:"⏸ Pause",stop:"⏹ Stop Music",replay:"↺ Replay from Start",download:"⬇ Download",adNote:"Free: Ad 3s → 6s → 10s → 15s • VIP: No Ads",ad:"Advertisement",adWait:"Please wait...",wait:"Wait...",language:"Language",myAccount:"My Account",plan:"Plan",earnings:"Earnings",uploads:"Uploads",downloads:"Downloads",payment:"Payment / Payout",artistShare:"Artist gets",withdraw:"Withdraw My Money",adminTitle:"Admin Dashboard",users:"Users",beats:"Beats",revenue:"Revenue",pending:"Pending",pendingReview:"Pending - Need Review",legality:"Legality",copyrightReports:"Copyright Reports",approve:"Approve",reject:"Reject",signin:"Signin",loginBtn:"Login",signup:"Signup",signupBtn:"Signup Free",vip:"VIP - No Ads",freePlan:"FREE Plan",vipPlan:"VIP Plan",becomeVip:"Become VIP - 2$ / Month",uploadCond:"Upload Conditions",termsText:"1. Original Only<br>2. No Copyright<br>3. MAX 5 MIN - Min 15 sec<br>4. You earn 70% - Direct $",agree:"I agree",agreeUpload:"I Agree & Upload",upload:"Upload Song",max5warn:"MAX 5 MIN - Longer = Rejected",uploadBtn:"Upload Free",enterAdmin:"Enter Admin",signupMenu:"Signup",signinMenu:"Signin",languageMenu:"Language",myAccountMenu:"My Account & VIP",uploadMenu:"Upload Song",vipMenu:"VIP - No Ads",adminMenu:"Admin Dashboard",logoutMenu:"Logout",playing:"▶ Playing...",paused:"⏸ Paused"},
 ar:{subtitle:"موسيقى وأصوات بدون حقوق",notMember:"مجاني مع إعلانات - VIP 2$ / شهر = بلا إعلانات",goVip:"VIP - بلا إعلانات",max5:"كل المقاطع كحد أقصى 5 دقائق • الفنان يربح 70%",menu:"القائمة",close:"إغلاق",play:"▶ تشغيل",pause:"⏸ إيقاف مؤقت",stop:"⏹ إيقاف الموسيقى",replay:"↺ إعادة من الأول",download:"⬇ تحميل",adNote:"مجاني: إعلان 3ث ← 6ث ← 10ث ← 15ث • VIP: بلا إعلانات",ad:"إعلان",adWait:"من فضلك انتظر...",wait:"انتظر...",language:"اللغة",myAccount:"حسابي",plan:"الخطة",earnings:"الأرباح",uploads:"الرفع",downloads:"التحميلات",payment:"الدفع / السحب",artistShare:"الفنان يربح",withdraw:"سحب أموالي",adminTitle:"لوحة المدير",users:"المستخدمون",beats:"الأغاني",revenue:"المداخيل",pending:"قيد الانتظار",pendingReview:"قيد المراجعة",legality:"القانونية",copyrightReports:"تقارير حقوق النشر",approve:"قبول",reject:"رفض",signin:"تسجيل الدخول",loginBtn:"دخول",signup:"التسجيل",signupBtn:"تسجيل مجاني",vip:"VIP - بلا إعلانات",freePlan:"الخطة المجانية",vipPlan:"خطة VIP",becomeVip:"اشتراك VIP - 2$ / الشهر",uploadCond:"شروط الرفع",termsText:"1. أصلي فقط<br>2. بدون حقوق<br>3. كحد أقصى 5 دقائق - أدنى 15 ثانية<br>4. تربح 70% - بالدولار",agree:"أوافق",agreeUpload:"أوافق وأرفع",upload:"رفع أغنية",max5warn:"كحد أقصى 5 دقائق - أكثر = مرفوض",uploadBtn:"رفع مجاني",enterAdmin:"دخول المدير",signupMenu:"التسجيل",signinMenu:"تسجيل الدخول",languageMenu:"اللغة",myAccountMenu:"حسابي و VIP",uploadMenu:"رفع أغنية",vipMenu:"VIP - بلا إعلانات",adminMenu:"لوحة المدير",logoutMenu:"تسجيل الخروج",playing:"▶ تشغيل...",paused:"⏸ متوقف مؤقتا"},
@@ -121,7 +134,7 @@ let lang='en';
 function t(k){return dict[lang][k]||dict.en[k]||k;}
 function closeAllModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));}
 function setLang(l){lang=l;localStorage.setItem('beats_lang',l);document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(dict[l][k])el.innerHTML=dict[l][k];});document.getElementById('l-en').classList.toggle('active',l==='en');document.getElementById('l-ar').classList.toggle('active',l==='ar');document.getElementById('l-fr').classList.toggle('active',l==='fr');document.documentElement.dir=l==='ar'?'rtl':'ltr';document.documentElement.lang=l;closeAllModals();render();updateNowPlayingUI();}
-function openMenu(){let html='';if(!isLoggedIn){html+=`<div class="menu-item" onclick="closeModal('menuModal');openModal('signupModal')"><span>✨ ${t('signupMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('loginModal')"><span>👤 ${t('signinMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('priceModal')"><span>⭐ ${t('vipMenu')}</span><small>2$ →</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('langModal')"><span>🌍 ${t('languageMenu')}</span><small>${lang.toUpperCase()} →</small></div>`;}else{html+=`<div style="background:#222;padding:10px;border-radius:10px;margin-bottom:8px">👤 <b>${userName}</b> ${isVip?'<span style="background:#E8B44A;color:#111;font-size:11px;padding:2px 7px;border-radius:10px;font-weight:800">VIP</span>':'<span style="color:#999;font-size:12px">FREE</span>'}</div><div class="menu-item" onclick="closeModal('menuModal');openModal('userModal')"><span>💰 ${t('myAccountMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('termsModal')"><span>⬆ ${t('uploadMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('priceModal')"><span>⭐ ${t('vipMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('langModal')"><span>🌍 ${t('languageMenu')}</span><small>${lang.toUpperCase()} →</small></div><div class="menu-item" style="${userName==='abdelazizbachar2711'?'':'display:none'}" onclick="closeModal('menuModal');openModal('adminLoginModal')"><span>🔒 ${t('adminMenu')}</span><small>→</small></div><div class="menu-item" onclick="logout()"><span>🚪 ${t('logoutMenu')}</span><small>→</small></div>`;}document.getElementById('menuContent').innerHTML=html;openModal('menuModal');}
+function openMenu(){let html='';if(!isLoggedIn){html+=`<div class="menu-item" onclick="closeModal('menuModal');openModal('signupModal')"><span>✨ ${t('signupMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('loginModal')"><span>👤 ${t('signinMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('priceModal')"><span>⭐ ${t('vipMenu')}</span><small>2$ →</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('langModal')"><span>🌍 ${t('languageMenu')}</span><small>${lang.toUpperCase()} →</small></div>`;}else{html+=`<div style="background:#222;padding:10px;border-radius:10px;margin-bottom:8px">👤 <b>${userName}</b> ${isVip?'<span style="background:#E8B44A;color:#111;font-size:11px;padding:2px 7px;border-radius:10px;font-weight:800">VIP</span>':'<span style="color:#999;font-size:12px">FREE</span>'}</div><div class="menu-item" onclick="closeModal('menuModal');openModal('userModal')"><span>💰 ${t('myAccountMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('termsModal')"><span>⬆ ${t('uploadMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('priceModal')"><span>⭐ ${t('vipMenu')}</span><small>→</small></div><div class="menu-item" onclick="closeModal('menuModal');openModal('langModal')"><span>🌍 ${t('languageMenu')}</span><small>${lang.toUpperCase()} →</small></div><div class="menu-item" style="${userName==='abdelazizbachar2711'?'':'display:none'}" onclick="closeModal('menuModal');openModal('adminModal')"><span>🔒 ${t('adminMenu')}</span><small>→</small></div><div class="menu-item" onclick="logout()"><span>🚪 ${t('logoutMenu')}</span><small>→</small></div>`;}document.getElementById('menuContent').innerHTML=html;openModal('menuModal');}
 function logout(){isLoggedIn=false;isVip=false;userName='Abdelaziz Bachar';selectedSong=null;stopAudio();closeAllModals();render();}
 function getDeviceId(){let id=localStorage.getItem('beats_device_id');if(!id){id='dev_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);localStorage.setItem('beats_device_id',id);}return id;}
 function getAdSeconds(){if(isVip)return 0;getDeviceId();let count=parseInt(localStorage.getItem('beats_listen_count')||'0');let seq=[3,6,10,15];return seq[Math.min(count,3)];}
@@ -134,21 +147,24 @@ function openSong(name){selectedSong=beats.find(b=>b.name===name);document.getEl
 function updateSongModalButtons(){if(!selectedSong)return;const isThis=currentPlaying===selectedSong.name;const btn=document.getElementById('songPlayBtn');if(btn)btn.innerText=isThis&&!isPaused?t('pause'):t('play');document.getElementById('songStopBox').style.display=isThis?'block':'none';}
 function updateNowPlayingUI(){const bar=document.getElementById('nowPlaying');if(!currentPlaying){bar.classList.remove('show');return;}bar.classList.add('show');document.getElementById('npName').innerText=currentPlaying;document.getElementById('npStatus').innerText=isPaused?t('paused'):t('playing');document.getElementById('npPauseBtn').innerText=isPaused?'▶ Resume':t('pause');updateSongModalButtons();}
 function showAd(seconds,cb){if(seconds===0){cb();return;}closeAllModals();openModal('adModal');let left=seconds;document.getElementById('adTimer').innerText=left;document.getElementById('adBar').style.width='0%';document.getElementById('adText').innerText=seconds===30?'Ad for Download - Your download will start after 30s...':'Ad '+left+'s - Listen '+(parseInt(localStorage.getItem('beats_listen_count')||'0')+1)+' - Next will be longer...';const btn=document.getElementById('adBtn');btn.disabled=true;btn.style.opacity=.4;btn.innerText=t('wait')+' '+left+'s';let iv=setInterval(()=>{left--;document.getElementById('adTimer').innerText=left;document.getElementById('adBar').style.width=((seconds-left)/seconds*100)+'%';btn.innerText=t('wait')+' '+left+'s';if(left<=0){clearInterval(iv);btn.disabled=false;btn.style.opacity=1;btn.innerText=seconds===30?'⬇ Download Now':'▶ Play Now';btn.onclick=()=>{closeModal('adModal');cb();};}},1000);}
-function requestPlay(){if(!selectedSong)return;const a=document.getElementById('audioPlayer');if(currentPlaying===selectedSong.name){togglePause();return;}let secs=getAdSeconds();bumpListenCount();showAd(secs,()=>{a.src=selectedSong.audio;a.play();currentPlaying=selectedSong.name;isPaused=false;updateNowPlayingUI();render();openSong(selectedSong.name);});}
+function requestPlay(){if(!selectedSong)return;const a=document.getElementById('audioPlayer');if(currentPlaying===selectedSong.name){togglePause();return;}let secs=getAdSeconds();bumpListenCount();showAd(secs,()=>{a.src=selectedSong.audio;a.play();((id,name)=>setTimeout(()=>{if(id&&currentPlaying===name&&!a.paused)sb.rpc('increment_play',{track_id:id});},30000))(selectedSong.id,selectedSong.name); ;currentPlaying=selectedSong.name;isPaused=false;updateNowPlayingUI();render();openSong(selectedSong.name);});}
 function togglePause(){const a=document.getElementById('audioPlayer');if(!currentPlaying)return;if(isPaused){a.play();isPaused=false;}else{a.pause();isPaused=true;}updateNowPlayingUI();render();}
 function replaySong(){const a=document.getElementById('audioPlayer');if(!currentPlaying&&!selectedSong)return;if(!currentPlaying){currentPlaying=selectedSong.name;}a.currentTime=0;a.play();isPaused=false;updateNowPlayingUI();render();}
 function stopAudio(){const a=document.getElementById('audioPlayer');a.pause();a.currentTime=0;currentPlaying=null;isPaused=false;updateNowPlayingUI();render();if(selectedSong)updateSongModalButtons();}
-function requestDownload(){if(!selectedSong)return;if(isVip){const a=document.createElement('a');a.href=selectedSong.audio;a.download=selectedSong.name+'.mp3';a.target='_blank';a.click();return;}showAd(30,()=>{const a=document.createElement('a');a.href=selectedSong.audio;a.download=selectedSong.name+'.mp3';a.target='_blank';a.click();});}
+function requestDownload(){if(!selectedSong)return;if(isVip){const a=document.createElement('a');a.href=selectedSong.audio;a.download=selectedSong.name+'.mp3';a.target='_blank';a.click();if(selectedSong.id)sb.rpc('increment_download',{track_id:selectedSong.id});
+  return;}showAd(30,()=>{const a=document.createElement('a');a.href=selectedSong.audio;a.download=selectedSong.name+'.mp3';a.target='_blank';a.click();if(selectedSong.id)sb.rpc('increment_download',{track_id:selectedSong.id});
+ });}
 function becomeVip(){isVip=true;document.getElementById('userPlan').innerText='VIP';document.getElementById('vipLabel').innerHTML='<span class="vip-badge">VIP</span>';closeModal('priceModal');alert('Welcome to VIP! No Ads now - 2$ / Month');render();}
-function doLogin(){const e=document.getElementById('loginEmail').value||'abdelazizbachar2711@gmail.com';userName=e.split('@')[0];document.getElementById('userName').innerText=userName;document.getElementById('userEmail').innerText=e;isLoggedIn=true;closeModal('loginModal');openModal('userModal');}
-function doSignup(){const n=document.getElementById('signupName').value||'Abdelaziz Bachar';userName=n;document.getElementById('userName').innerText=userName;isLoggedIn=true;closeModal('signupModal');openModal('userModal');alert('Welcome '+n+'! Free plan - Ads 3-6-10-15s');}
-function checkAdmin(){if(document.getElementById('adminPass').value==='Abdelaziz@2026'){closeModal('adminLoginModal');openModal('adminModal');}else alert('Wrong! please try again');}
+async function doLogin(){const e=document.getElementById('loginEmail').value.trim();const p=document.getElementById('loginPassword').value;if(!e||!p){alert('Enter email and password');return;}const {error}=await sb.auth.signInWithPassword({email:e,password:p});if(error){alert(error.message);return;}userName=e.split('@')[0];document.getElementById('userName').innerText=userName;document.getElementById('userEmail').innerText=e;isLoggedIn=true;closeModal('loginModal');openModal(e==='abdelazizbachar2711@gmail.com'?'adminModal':'userModal');}
+async function doSignup(){const n=document.getElementById('signupName').value.trim();const e=document.getElementById('signupEmail').value.trim();const p=document.getElementById('signupPassword').value;if(!n||!e||!p){alert('Enter name, email and password');return;}const {data,error}=await sb.auth.signUp({email:e,password:p,options:{data:{name:n}}});if(error){alert(error.message);return;}if(!data.session){alert('Check your email to confirm your account');closeModal('signupModal');return;}userName=n;document.getElementById('userName').innerText=userName;document.getElementById('userEmail').innerText=e;isLoggedIn=true;closeModal('signupModal');openModal('userModal');alert('Welcome '+n+'! Free plan - Ads 3-6-10-15s');}
+function checkAdmin(){if(document.getElementById('adminPass').value==='Abdelaziz@2026'){closeModal('adminLoginModal');openModal('adminModal');loadAdminSongs();}else alert('Wrong! please try again');}
 function goUpload(){if(!isLoggedIn){alert('Please login first!');closeModal('termsModal');openModal('loginModal');return;}if(!document.getElementById('agreeCheck').checked){alert('Agree first!');return;}closeModal('termsModal');openModal('uploadModal');}
 function doUpload(){const p=document.getElementById('uploadPrice').value||'5';alert('Uploaded FREE! Sent to Admin.\nPrice: '+p+'$ - You get 70% = '+(p*0.7).toFixed(2)+'$');closeModal('uploadModal');}
-function openModal(id){document.getElementById(id).classList.add('open');}
+function openModal(id){document.getElementById(id).classList.add('open');if(id=='adminModal')setTimeout(()=>loadAdminSongs(),500);}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 document.getElementById('audioPlayer').addEventListener('ended',()=>{stopAudio();});
-render();setLang(localStorage.getItem('beats_lang')||'en');
+;(()=>{const a=document.getElementById('audioPlayer'),s=document.getElementById('npSeek'),t=document.getElementById('npTime');const f=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';a.addEventListener('timeupdate',()=>{if(a.duration&&!s.dataset.d)s.value=a.currentTime/a.duration*100;t.innerText=f(a.currentTime)+' / '+f(a.duration)});s.addEventListener('pointerdown',()=>s.dataset.d=1);s.addEventListener('change',()=>{delete s.dataset.d;if(a.duration)a.currentTime=s.value/100*a.duration})})();
+document.getElementById('audioPlayer').addEventListener('play',()=>document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open')));render();setLang(localStorage.getItem('beats_lang')||'en');
 </script>
 <style>
   .modal.open, .modal.active, .modal.show,
@@ -180,15 +196,7 @@ render();setLang(localStorage.getItem('beats_lang')||'en');
 <button onclick="window.location.href='mailto:abdelazizbachar2711@gmail.com'" style="background:#FF8C00;color:#fff;border:0;padding:10px 16px;border-radius:12px;font-weight:800;width:100%">Open Email</button>
 </div>
 </div>
-<div id="installBanner" class="hidden" style="position:fixed;bottom:16px;left:16px;right:16px;z-index:999;background:white;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.3);padding:16px;display:none;align-items:center;gap:12px;">
-  <button id="closeInstall" style="position:absolute;top:6px;right:10px;border:none;background:none;color:#999;font-size:20px;">×</button>
-  <div style="width:48px;height:48px;background:#7c3aed;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;">🎵</div>
-  <div style="flex:1;">
-   <p data-i18n="install_title" style="font-weight:bold;color:#111;margin:0;">Install App</p>
-  <p data-i18n="install_text" style="font-size:13px;color:#666;margin:0;">Add BEATS to your home screen</p>
-  </div>
-  <button id="installBtn" data-i18n="install_button" style="background:#7c3aed;color:white;border:none;padding:8px 16px;border-radius:999px;font-weight:bold;">Install</button>
-</div> 
+
 <script>
 setTimeout(() => {
   if (sessionStorage.getItem('installClosed')) return;
@@ -199,31 +207,69 @@ document.getElementById('closeInstall')?.addEventListener('click', () => {
   document.getElementById('installBanner').style.display = 'none';
   sessionStorage.setItem('installClosed', '1');
 });
-document.getElementById('installBtn')?.addEventListener('click', () => {
-  alert('To install: Open browser menu > Add to Home Screen');
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+document.getElementById('installBtn')?.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    alert('To install: Open browser menu > Add to Home Screen');
+  }
 });
 </script> 
 </body>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script
+src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://hehgknxpdfnthkqlznog.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5XhGZCyE8QVpWysQLhaL0g_WqvFf2YN";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+const CATS=['Afro','Oriental','Pop','Hip Hop','Dance','Chill','Nature','Cinematic','Background'];
+async function setCat(id,cat){const {error}=await sb.from('tracks_new').update({category:cat}).eq('id',id);if(error)alert(error.message);}
+async function loadAdminSongs(){
+const {data,error}=await sb.from('tracks_new').select('*').order('created_at',{ascending:false});
+const box=document.getElementById('adminSongs');
+if(error){box.innerHTML='Error: '+error.message;return;} document.getElementById('statBeats').innerText=data.length;const u=await sb.from('profiles').select('*',{count:'exact',head:true});
+document.getElementById('statUsers').innerText=u.count||0;
+const p=await sb.from('tracks_new').select('*',{count:'exact',head:true}).eq('status','pending');
+document.getElementById('statPending').innerText=p.count||0;
+const r=await sb.from('creator_earnings').select('earnings_usd');
+document.getElementById('statRevenue').innerText='$'+((r.data||[]).reduce((s,x)=>s+(+x.earnings_usd||0),0).toFixed(2));const pend=data.filter(t=>t.status!=='approved');document.getElementById('statPending').innerText=pend.length;
+document.getElementById('pendingList').innerHTML=pend.map(t=>`<div class="row"><span>${t.title||'Beat'}</span><button onclick="previewTrack('${t.audio_url}',this)">▶</button><button onclick="rejectTrack('${t.id}')" style="background:#F44336;color:#fff;border:0;padding:6px 10px;border-radius:8px">Reject</button> <button onclick="approveTrack('${t.id}')" style="background:#4CAF50;color:#fff;border:0;padding:6px 10px;border-radius:8px">Approve</button></div>`).join('')||'<p style="color:#999">No pending tracks</p>';let pv=null,pvBtn=null;window.previewTrack=(u,b)=>{if(pv&&pvBtn===b){if(pv.paused){pv.play();b.innerText='⏸'}else{pv.pause();b.innerText='▶'}return}if(pv){pv.pause();pvBtn.innerText='▶'}pv=new Audio(u);pvBtn=b;pv.play();b.innerText='⏸';pv.onended=()=>b.innerText='▶'};  window.approveTrack=async id=>{ if(selAudio)selAudio.pause();if(pv)pv.pause();selId=null;let b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Approve:'));if(b){b.textContent='Load songs';b.onclick=()=>loadAdminSongs();}await sb.from('tracks_new').update({status:'approved'}).eq('id',id);loadAdminSongs();};window.rejectTrack=async id=>{if(!confirm('Reject and delete this track?'))return;await sb.from('tracks_new').delete().eq('id',id);loadAdminSongs();};
+box.innerHTML=data.map(t=>`<div class="row"><span>${t.title||'Beat'}</span>${t.status=='pending'?'<button onclick="selectPending(\''+t.id+'\',this)" style="background:#FFA500;color:#000;border:0;padding:4px 8px;border-radius:8px;font-weight:bold;white-space:nowrap">● NEW</button>':''}<select onchange="setCat('${t.id}',this.value)">${CATS.map(c=>`<option ${c===t.category?'selected':''}>${c}</option>`).join('')}</select><button onclick="renameSong('${t.id}',this)" style="background:#222;color:#fff;border:0;padding:6px 10px;border-radius:8px">✏️</button><button onclick="deleteSong('${t.id}')" style="background:#FF5252;color:#fff;border:0;padding:6px 10px;border-radius:8px">Delete</button></div>`).join('')||'No songs';
+}
+ let selAudio=null,selId=null;async function selectPending(id,el){let b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Load songs')||x.textContent.includes('Approve:'));if(selId==id&&selAudio&&!selAudio.paused){selAudio.pause();el.textContent='● NEW';selId=null;if(b){b.textContent='Load songs';b.onclick=()=>loadAdminSongs();}return;}let{data,error}=await sb.from('tracks_new').select('*').eq('id',id).single();if(error)alert(error.message);if(!data)return;if(selAudio)selAudio.pause();selAudio=new Audio(data.audio_url);selAudio.play();selId=id;el.textContent='⏸ NEW';if(b){b.textContent='✓ Approve: '+(data.title||'Beat');b.onclick=()=>approveTrack(id);}}async function renameSong(id,el){let o=el.closest('.row').querySelector('span').textContent;let n=prompt('New title:',o);if(!n||!n.trim()||n.trim()==o)return;const{error}=await sb.from('tracks_new').update({title:n.trim()}).eq('id',id);if(error)alert(error.message);else loadAdminSongs();}
+async function deleteSong(id){
+if(!confirm('Delete this song?'))return;
+const {error}=await sb.from('tracks_new').delete().eq('id',id);
+if(error){alert(error.message);return;}
+const i=beats.findIndex(b=>b.id==id);
+if(i>-1)beats.splice(i,1);
+loadAdminSongs();
+}async function seedExamples(){
+const rows=beats.filter(b=>!b.id).map(b=>({title:b.name,artist:'Abdelaziz',price:b.price||0,audio_url:b.audio,uploader:'Abdelaziz'}));
+const {error}=await sb.from('tracks_new').insert(rows);
+alert(error?error.message:'Seeded '+rows.length);
+loadAdminSongs();
+}
 // 1. جيب الاغاني من Supabase وزيدهم على القدام
 async function loadSupabaseBeats(){
-  const {data, error} = await sb.from('tracks_new').select('*').order('created_at',{ascending:false});
+  const {data, error} = await sb.from('tracks_new').select('*').eq('status','approved') .order('created_at',{ascending:false});
   if(error){ console.log('Supabase error', error); return; }
   if(!data) return;
   data.forEach(t=>{
-    if(!beats.find(b=>b.name===t.title)){
-      beats.unshift({name: t.title || 'Beat', cat:'Supabase', emoji:'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url });
+   if(!beats.find(b=>b.name===t.title)){
+      beats.unshift({id:t.id,name: t.title || 'Beat', cat:t.category||'Background', emoji:'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url });
     }
   });
   try{ render(); }catch(e){}
 }
 loadSupabaseBeats();
-
 // 2. بدل Upload باش يطلع ل Supabase
 async function doUploadSupabase(){
   const inputs = document.querySelectorAll('#uploadModal input');
@@ -232,16 +278,38 @@ async function doUploadSupabase(){
   const price = priceInput ? priceInput.value : 0;
   const fileInput = document.querySelector('#uploadModal input[type="file"]');
   const file = fileInput ? fileInput.files[0] : null;
-  if(!title){ alert('كتب اسم الأغنية'); return; }
-  if(!file){ alert('ختار ملف الصوت'); return; }
-  alert('جاري الرفع لـ Supabase... تسنى');
-  const fileName = Date.now()+'_'+file.name.replace(/\s/g,'_');
-  const {error: upErr} = await sb.storage.from('tracks').upload(fileName, file);
-  if(upErr){ alert('خطأ في الرفع: '+upErr.message); return; }
+  if(!title){ alert('Enter song name'); return; }
+  if(!file){ alert('Choose audio file'); return; }
+const fileName = Date.now()+'_'+file.name.replace(/\s+/g,'_');closeModal('uploadModal');
+const prog = document.createElement('div');
+prog.style.cssText = 'position:fixed;bottom:90px;left:12px;right:12px;background:rgba(20,20,20,.95);z-index:9999;color:#fff;font-size:15px;padding:12px;border-radius:12px;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.5)';
+prog.innerHTML = '<style>@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}</style><div id="upMsg">Uploading your song... <span id="upTime">0s</span></div><div style="position:relative;height:38px;border-bottom:3px dashed #1db954;margin-top:4px"><span id="upRabbit" style="position:absolute;left:0;font-size:26px;animation:bounce .45s ease-in-out infinite;transition:left 1s linear">🐰</span><span style="position:absolute;right:0;font-size:24px">🥕</span></div><div style="font-size:12px;opacity:.8;margin-top:6px">Song size: '+(file.size/1048576).toFixed(1)+' MB - Keep browsing, just do not close the page</div>';
+document.body.appendChild(prog);
+const upT0 = Date.now();
+const upIv = setInterval(()=>{
+if(!prog.isConnected || !prog.querySelector('#upTime')){clearInterval(upIv); return; }
+  const s = (Date.now()-upT0)/1000; prog.querySelector('#upTime').textContent = Math.round(s)+'s';
+prog.querySelector('#upRabbit').style.left = (82*(1-Math.exp(-s/35)))+'%';
+},1000);const upErr = await new Promise(resolve=>{
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', SUPABASE_URL+'/storage/v1/object/tracks/'+encodeURIComponent(fileName));
+  xhr.setRequestHeader('apikey', SUPABASE_KEY);
+ xhr.setRequestHeader('Authorization', 'Bearer '+SUPABASE_KEY);
+  xhr.setRequestHeader('Content-Type', file.type || 'audio/mpeg');
+  xhr.onload = ()=> resolve(xhr.status<300 ? null : {message: xhr.responseText});
+  xhr.onerror = ()=> resolve({message:'Network error'});
+  xhr.send(file);
+});
+if(!upErr){ prog.querySelector('#upRabbit').style.left = 'calc(100% - 62px)'; prog.querySelector('#upMsg').textContent = 'Done! Your song is uploaded 🎉';
+  await new Promise(r=>setTimeout(r,1600));
+}
+prog.remove();
+
+if(upErr){ alert('Upload error: '+upErr.message); return; }
   const audio_url = sb.storage.from('tracks').getPublicUrl(fileName).data.publicUrl;
-  const {error: insErr} = await sb.from('tracks_new').insert([{title: title, artist: userName || 'Abdelaziz', price: parseFloat(price)||0, audio_url: audio_url, uploader: userName || 'Abdelaziz'}]);
-  if(insErr){ alert('خطأ في الحفظ: '+insErr.message); return; }
-  alert('تم النشر بنجاح ✅ - الأغنية طلعات في BEATS');
+  const {error: insErr} = await sb.from('tracks_new').insert([{title: title, artist: userName || 'Abdelaziz', price: parseFloat(price)||0, audio_url: audio_url, uploader: userName || 'Abdelaziz',category:document.getElementById('upCat').value,status:'pending'}]);
+  if(insErr){ alert('Save error:'+insErr.message); return; }
+  alert('✅ Received - Your song is under review and will appear after approval');
   closeModal('uploadModal');
   loadSupabaseBeats();
 }
