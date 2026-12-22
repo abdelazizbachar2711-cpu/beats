@@ -81,7 +81,7 @@ input,select{width:100%;padding:11px;background:#222;border:1px solid #333;color
 </style>
 </head>
 <body>
-<div class="top"><h1>🎵 BEATS</h1><button class="dots-btn" onclick="openMenu()">⋮</button></div>
+<div class="top"> <button onclick="openModal('newsModal')" style="position:absolute;left:14px;top:12px;background:none;font-size:22px;color:#fff">🔔<span id="newsDot" style="position:absolute;top:0;right:-2px;width:9px;height:9px;background:red;border-radius:50%"></span></button><h1>🎵 BEATS</h1><button class="dots-btn" onclick="openMenu()">⋮</button></div>
 <div class="sub" data-i18n="subtitle">Royalty-free music & sounds</div>
 <div class="search-box" id="searchBox"><span style="font-size:18px">🔍</span><input type="search" autocomplete="off" id="searchInput" oninput="onSearch()" placeholder="Search : name / song / category"><span onclick="clearSearch()" style="color:#777;cursor:pointer;font-size:12px">✕</span></div>
 <div class="cat-single" id="catSingle">Category: <b id="catName">All</b></div>
