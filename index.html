@@ -230,7 +230,7 @@ const SUPABASE_URL = "https://hehgknxpdfnthkqlznog.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5XhGZCyE8QVpWysQLhaL0g_WqvFf2YN";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CATS=['Afro','Oriental','Pop','Hip Hop','Dance','Chill','Nature','Cinematic','Background'];
-async function loadNews(){const{data,error}=await sb.from('news').select('message').order('created_at',{ascending:false}).limit(1);if(!error&&data&&data[0])document.getElementById('newsText').innerText=data[0].message;window.latestNews=data&&data[0]?data[0].message:'';document.getElementById('newsDot').style.display=localStorage.getItem('seenNews')==window.latestNews?'none':'block';}loadNews();
+async function loadNews(){const{data,error}=await sb.from('news').select('message').order('created_at',{ascending:false}).limit(1);if(!error&&data&&data[0])document.getElementById('newsText').innerText=data[0].message;window.latestNews=data&&data[0]?data[0].message:'';document.getElementById('newsDot').style.display=localStorage.getItem('seenNews')==window.latestNews?'none':'block';}loadNews();document.getElementById('newsDot').parentElement.addEventListener('click',()=>localStorage.setItem('seenNews',window.latestNews||''));
  async function publishNews(){const m=prompt('Write news message:');if(!m||!m.trim())return;const{error}=await sb.from('news').insert({message:m.trim()});if(error){alert('Error: '+error.message);return;}alert('News published ✅');loadNews();}  async function setCat(id,cat){const {error}=await sb.from('tracks_new').update({category:cat}).eq('id',id);if(error)alert(error.message);}
 async function loadAdminSongs(){
 const {data,error}=await sb.from('tracks_new').select('*').order('created_at',{ascending:false});
