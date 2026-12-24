@@ -275,7 +275,7 @@ loadSupabaseBeats();
 async function doUploadSupabase(){
  try{
 const {data:fr}=await sb.from('news').select('message').in('message',['__FREEZE_ON__','__FREEZE_OFF__']).order('id',{ascending:false}).limit(1);
-if(fr&&fr[0]&&fr[0].message==='__FREEZE_ON__'){alert('Uploads are frozen');return;}
+if(fr&&fr[0]&&fr[0].message==='__FREEZE_ON__'){alert('🎵 Uploads are taking a short break. Please try again soon, thank you for your patience!');return;}
 }catch(e){}
   const inputs = document.querySelectorAll('#uploadModal input');
   const title = inputs[0] ? inputs[0].value : '';
