@@ -326,4 +326,27 @@ window.doUpload = doUploadSupabase;
 <button onclick="document.getElementById('contactModal').style.display='flex'" style="background:#222;color:#fff;border:1px solid #333;padding:7px 14px;border-radius:12px;font-size:12px;font-weight:700;width:140px">✉️ Contact</button>
 </div>
 <p style="color:#666;font-size:11px;text-align:center;background:#111;margin:0;padding:0 0 10px 0">© 2026 BEATS • All rights reserved</p>
+ order('id',{ascending:false}).lim<script>
+async function toggleFreeze(btn){
+btn.disabled=true;
+const {data}=await sb.from('news').select('message').in('message',['__FREEZE_ON__','__FREEZE_OFF__']).it(1);
+const on=data&&data[0]&&data[0].message==='__FREEZE_ON__';
+const next=on?'__FREEZE_OFF__':'__FREEZE_ON__';
+const {error}=await sb.from('news').insert({message:next});
+btn.disabled=false;
+if(error){alert(error.message);return;}
+btn.textContent=next==='__FREEZE_ON__'?'Unfreeze Uploads':'Freeze Uploads';
+alert(next==='__FREEZE_ON__'?'Uploads frozen':'Uploads open');
+}
+(function(){
+const m=document.getElementById('adminModal');
+if(!m)return;
+const b=document.createElement('button');
+b.textContent='Freeze / Unfreeze Uploads';
+b.style.cssText='background:#c00;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;width:100%;margin:10px 0';
+b.onclick=function(){toggleFreeze(b);};
+(m.firstElementChild||m).appendChild(b);
+})();
+</script>
 </html>
+
