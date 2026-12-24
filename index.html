@@ -329,7 +329,7 @@ window.doUpload = doUploadSupabase;
  order('id',{ascending:false}).lim<script>
 async function toggleFreeze(btn){
 btn.disabled=true;
-const {data}=await sb.from('news').select('message').in('message',['__FREEZE_ON__','__FREEZE_OFF__']).it(1);
+const {data}=await sb.from('news').select('message').in('message',['__FREEZE_ON__','__FREEZE_OFF__']).limit(1);
 const on=data&&data[0]&&data[0].message==='__FREEZE_ON__';
 const next=on?'__FREEZE_OFF__':'__FREEZE_ON__';
 const {error}=await sb.from('news').insert({message:next});
