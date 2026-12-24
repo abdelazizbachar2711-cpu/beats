@@ -336,7 +336,7 @@ const {error}=await sb.from('news').insert({message:next});
 btn.disabled=false;
 if(error){alert(error.message);return;}
 window.__fz=next;btn.textContent=next==='__FREEZE_ON__'?'Unfreeze Uploads':'Freeze Uploads';
-alert(next==='__FREEZE_ON__'?'Uploads frozen':'Uploads open');
+alert(next==='__FREEZE_ON__'?'🔒 Uploads are now paused':'✅ Uploads are open again');
 }
 document.addEventListener('click',function(e){
 const t=e.target.textContent||'';
