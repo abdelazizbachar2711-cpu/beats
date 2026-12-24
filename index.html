@@ -338,12 +338,10 @@ if(error){alert(error.message);return;}
 btn.textContent=next==='__FREEZE_ON__'?'Unfreeze Uploads':'Freeze Uploads';
 alert(next==='__FREEZE_ON__'?'Uploads frozen':'Uploads open');
 }
-(function(){
-const m=document.getElementById('adminModal');
-if(!m)return;
-const b=[...m.querySelectorAll('*')].find(function(x){return x.textContent.trim()==='🧊 Freeze';});
-if(b)b.onclick=function(){toggleFreeze(b);};
-})();
+document.addEventListener('click',function(e){
+const t=e.target.textContent||'';
+if(e.target.tagName==='BUTTON'&&(t.includes('Freeze')||t.includes('Unfreeze')))toggleFreeze(e.target);
+});
 </script>
 </html>
 
