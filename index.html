@@ -341,11 +341,8 @@ alert(next==='__FREEZE_ON__'?'Uploads frozen':'Uploads open');
 (function(){
 const m=document.getElementById('adminModal');
 if(!m)return;
-const b=document.createElement('button');
-b.textContent='Freeze / Unfreeze Uploads';
-b.style.cssText='background:#c00;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;width:100%;margin:10px 0';
-b.onclick=function(){toggleFreeze(b);};
-(m.firstElementChild||m).appendChild(b);
+const b=[...m.querySelectorAll('button')].find(function(x){return x.textContent.includes('Freeze');});
+if(b)b.onclick=function(){toggleFreeze(b);};
 })();
 </script>
 </html>
