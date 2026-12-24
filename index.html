@@ -342,6 +342,7 @@ document.addEventListener('click',function(e){
 const t=e.target.textContent||'';
 if(e.target.tagName==='BUTTON'&&(t.includes('Freeze')||t.includes('Unfreeze')))toggleFreeze(e.target);
 });
+setInterval(function(){if(!window.__fz)return;document.querySelectorAll('button').forEach(function(b){if(b.textContent.includes('Freeze')||b.textContent.includes('Unfreeze')){var on=window.__fz==='__FREEZE_ON__';b.textContent=on?'🔴 Unfreeze Uploads':'🧊 Freeze Uploads';b.style.background=on?'#e11d48':'#f5b301';b.style.color=on?'#fff':'#000';}});},800);  
 </script>
 </html>
 
