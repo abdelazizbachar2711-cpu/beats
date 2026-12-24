@@ -343,6 +343,7 @@ const t=e.target.textContent||'';
 if(e.target.tagName==='BUTTON'&&(t.includes('Freeze')||t.includes('Unfreeze')))toggleFreeze(e.target);
 });
 sb.from('news').select('message').in('message',['__FREEZE_ON__','__FREEZE_OFF__']).order('created_at',{ascending:false}).limit(1).then(function(r){if(r.data&&r.data[0])window.__fz=r.data[0].message;});setInterval(function(){if(!window.__fz)return;document.querySelectorAll('button').forEach(function(b){if(b.textContent.includes('Freeze')||b.textContent.includes('Unfreeze')){var on=window.__fz==='__FREEZE_ON__';b.textContent=on?'🔴 Unfreeze Uploads':'🧊 Freeze Uploads';b.style.background=on?'#e11d48':'#f5b301';b.style.color=on?'#fff':'#000';}});},800);  
+  sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s)return;var e=s.user.email;userName=e.split('@')[0];document.getElementById('userName').innerText=userName;document.getElementById('userEmail').innerText=e;isLoggedIn=true;});
 </script>
 </html>
 
