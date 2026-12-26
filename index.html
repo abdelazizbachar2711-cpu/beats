@@ -263,7 +263,7 @@ loadAdminSongs();
 async function loadSupabaseBeats(){
   const {data, error} = await sb.from('tracks_new').select('*').eq('status','approved') .order('created_at',{ascending:false});
   if(error){ alert('Songs error: '+error.message) ; return;}
-  if(!data) return;
+  alert('data:'+(data?data.length:'null')); if(!data) return;
   data.forEach(t=>{
    if(!beats.find(b=>b.name===t.title)){
       beats.unshift({id:t.id,name: t.title || 'Beat', cat:t.category||'Background', emoji:'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url });
