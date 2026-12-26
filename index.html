@@ -262,7 +262,7 @@ loadAdminSongs();
 // 1. جيب الاغاني من Supabase وزيدهم على القدام
 async function loadSupabaseBeats(){
   const {data, error} = await sb.from('tracks_new').select('*').eq('status','approved') .order('created_at',{ascending:false});
-  if(error){ alert('Songs error: '+error.message) ;setTimeout(loadSupabaseBeats,2000);  return;}
+  if(error){ alert('Songs error: '+error.message) ; return;}
   if(!data) return;
   data.forEach(t=>{
    if(!beats.find(b=>b.name===t.title)){
