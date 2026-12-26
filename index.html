@@ -328,7 +328,7 @@ window.doUpload = doUploadSupabase;
 <button onclick="document.getElementById('contactModal').style.display='flex'" style="background:#222;color:#fff;border:1px solid #333;padding:7px 14px;border-radius:12px;font-size:12px;font-weight:700;width:140px">✉️ Contact</button>
 </div>
 <p style="color:#666;font-size:11px;text-align:center;background:#111;margin:0;padding:0 0 10px 0">© 2026 BEATS • All rights reserved</p>
- order('id',{ascending:false}).lim<script>
+ <script>
 async function toggleFreeze(btn){
 btn.disabled=true;
 const {data}=await sb.from('news').select('message').in('message',['__FREEZE_ON__','__FREEZE_OFF__']).order('created_at',{ascending:false}).limit(1);
