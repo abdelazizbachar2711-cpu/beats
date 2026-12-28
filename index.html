@@ -285,7 +285,7 @@ if(fr&&fr[0]&&fr[0].message==='__FREEZE_ON__'){alert('🎵 Uploads are taking a 
   const price = priceInput ? priceInput.value : 0;
   const fileInput = document.querySelector('#uploadModal input[type="file"]');
   const file = fileInput ? fileInput.files[0] : null;
-  if(!title){ alert('Enter song name'); return; }
+  if(!title){ alert('Enter music name'); return; }
   if(!file){ alert('Choose audio file'); return; }
 const fileName = Date.now()+'_'+file.name.replace(/\s+/g,'_');closeModal('uploadModal');
 const prog = document.createElement('div');
