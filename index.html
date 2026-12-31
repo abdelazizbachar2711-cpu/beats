@@ -276,7 +276,7 @@ async function loadSupabaseBeats(){
       beats.unshift({id:t.id,name: t.title || 'Beat', cat:t.category||'Background', emoji:({Afro:'🥁',Oriental:'🪕',Pop:'🎤','Hip hop':'🎧',Dance:'🪩',Chill:'🌙',Nature:'🌿',Background:'🎹'})[t.category]||'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url,uploader:t.uploader,plays:t.plays||0,downloads:t.downloads||0 });
     }
   });
-  try{ render(); }catch(e){}
+  try{ render();refreshAccount(); }catch(e){}
 }
 loadSupabaseBeats();
 // 2. بدل Upload باش يطلع ل Supabase
