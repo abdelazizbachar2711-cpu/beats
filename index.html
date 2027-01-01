@@ -272,7 +272,7 @@ async function loadSupabaseBeats(){
   if(error){ console.log('Supabase error', error);setTimeout(loadSupabaseBeats,2000);  return; }
   if(!data) return;
   data.forEach(t=>{
-   const ex=beats.find(b=>b.name===t.title);if(ex){ex.id=t.id;ex.plays=t.plays_count||0} if(!ex){ beats.unshift({id:t.id,name:t.title || 'Beat', cat:t.category||'Background', emoji:({Afro:'🥁',Oriental:'🪕',Pop:'🎤','Hip hop':'🎧',Dance:'🪩',Chill:'🌙',Nature:'🌿',Background:'🎹'})[t.category]||'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url,uploader:t.uploader,plays:t.plays_count||0,downloads:t.downloads||0 });
+   const ex=beats.find(b=>b.name===t.title);if(ex){ex.id=t.id;ex.plays=t.plays_count||0} if(!ex){ beats.unshift({id:t.id,name:t.title || 'Beat', cat:t.category||'Background', emoji:({Afro:'🥁',Oriental:'🪕',Pop:'🎤','Hip hop':'🎧',Dance:'🪩',Chill:'🌙',Nature:'🌿',Background:'🎹'})[t.category]||'🎵', audio: t.audio_url, dur:'-', price: t.price, cover: t.cover_url,uploader:t.uploader,plays:t.plays_count||0,downloads:t.downloads_count||0 });
     }
   });
   try{ render();refreshAccount(); }catch(e){}
